@@ -625,6 +625,20 @@ button[disabled]{opacity:0.6;cursor:wait!important}
   var button = form.querySelector('button[type="submit"]');
   var OK = 'Recebemos sua mensagem. Respondemos por e-mail.';
   var FALHA = 'Não conseguimos enviar agora. Tente de novo ou escreva para contato@speakerspace.com.br';
+  var ESPERE = 'Já recebemos uma mensagem sua há pouco. Para mandar outra agora, escreva para contato@speakerspace.com.br';
+  // Um envio a cada 10 minutos por navegador: barra a rajada do mesmo visitante (R8).
+  var INTERVALO = 10 * 60 * 1000;
+  var CHAVE = 'layon-contato-enviado-em';
+  var ultimoEnvio = 0;
+
+  function lerUltimoEnvio() {
+    try { return Math.max(ultimoEnvio, Number(localStorage.getItem(CHAVE)) || 0); } catch (e) { return ultimoEnvio; }
+  }
+
+  function registrarEnvio() {
+    ultimoEnvio = Date.now();
+    try { localStorage.setItem(CHAVE, String(ultimoEnvio)); } catch (e) {}
+  }
 
   function setErro(campo, texto) {
     var erro = document.getElementById('erro-' + campo.name);
@@ -654,6 +668,7 @@ button[disabled]{opacity:0.6;cursor:wait!important}
     event.preventDefault();
     status.hidden = true;
     if (!validar()) return;
+    if (Date.now() - lerUltimoEnvio() < INTERVALO) return mostrar(ESPERE, true);
     var f = form.elements;
     var nome = f.nome.value.trim(), empresa = f.empresa.value.trim();
     var dados = {
@@ -678,6 +693,7 @@ button[disabled]{opacity:0.6;cursor:wait!important}
       .then(function (r) { return r.json(); })
       .then(function (r) {
         if (!r.success) throw new Error(r.message);
+        registrarEnvio();
         form.reset();
         mostrar(OK, false);
       })
