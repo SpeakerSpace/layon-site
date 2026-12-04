@@ -27,6 +27,10 @@ html{scroll-behavior:smooth}
 a{color:#10162A}a:hover{opacity:0.82}
 summary{list-style:none}summary::-webkit-details-marker{display:none}
 input,select,button{font-family:'Inter',sans-serif}
+.erro-campo{color:#B42318;font-size:13px;font-weight:600}
+[aria-invalid="true"]{border-color:#B42318!important}
+#contato-status.falha{color:#B42318}
+button[disabled]{opacity:0.6;cursor:wait!important}
 .nav-mob{display:none}
 @media (max-width:1260px){.nav-desk{display:none!important}.nav-mob{display:block}}
 @media (max-width:900px){.plat-ring{display:none}}
@@ -564,20 +568,24 @@ input,select,button{font-family:'Inter',sans-serif}
         <div style="margin-top: 14px; font-size: 15px; font-weight: 600; color: #F7F2EA">+55 11 99340-5655</div>
       </div>
     </div>
-    <!-- FORMULÁRIO: o GitHub Pages não envia formulários sozinho. Conecte a um serviço (ex.: Formspree, Getform, RD Station, HubSpot):
-     troque por <form action="URL-DO-SERVIÇO" method="POST" ...> e mude o botão abaixo para type="submit". -->
-    <form aria-label="Fale com a gente" style="flex: 1 1 420px; min-width: 0; padding: clamp(26px, 3vw, 40px); border-radius: 36px; background: #FFFFFF; color: #1C2541; display: flex; flex-direction: column; gap: 16px">
+    <!-- O envio passa pelo Web3Forms, que manda o e-mail para contato@speakerspace.com.br. A access_key é pública por design. -->
+    <form id="contato-form" action="https://api.web3forms.com/submit" method="POST" novalidate aria-label="Fale com a gente" style="flex: 1 1 420px; min-width: 0; padding: clamp(26px, 3vw, 40px); border-radius: 36px; background: #FFFFFF; color: #1C2541; display: flex; flex-direction: column; gap: 16px">
+      <input type="hidden" name="access_key" value="47339898-beda-4cb3-95ce-d20b7fc75af8">
+      <input type="hidden" name="subject" value="Contato pelo site">
+      <input type="hidden" name="from_name" value="Site LayON">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">
       <div style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.02em">Fale com a gente</div>
       <div style="display: flex; flex-wrap: wrap; gap: 16px">
-        <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Nome<input type="text" name="nome" autocomplete="name" style="height: 52px; padding: 0 16px; border-radius: 16px; border: 2px solid #E4DACB; background: #F7F2EA; font-size: 16px; color: #1C2541"></label>
+        <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Nome<input type="text" name="nome" autocomplete="name" required aria-describedby="erro-nome" style="height: 52px; padding: 0 16px; border-radius: 16px; border: 2px solid #E4DACB; background: #F7F2EA; font-size: 16px; color: #1C2541"><span id="erro-nome" class="erro-campo" hidden></span></label>
         <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Cargo<input type="text" name="cargo" autocomplete="organization-title" style="height: 52px; padding: 0 16px; border-radius: 16px; border: 2px solid #E4DACB; background: #F7F2EA; font-size: 16px; color: #1C2541"></label>
       </div>
-      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">E-mail corporativo<input type="email" name="email" autocomplete="email" style="height: 52px; padding: 0 16px; border-radius: 16px; border: 2px solid #E4DACB; background: #F7F2EA; font-size: 16px; color: #1C2541"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">E-mail corporativo<input type="email" name="email" autocomplete="email" required aria-describedby="erro-email" style="height: 52px; padding: 0 16px; border-radius: 16px; border: 2px solid #E4DACB; background: #F7F2EA; font-size: 16px; color: #1C2541"><span id="erro-email" class="erro-campo" hidden></span></label>
       <div style="display: flex; flex-wrap: wrap; gap: 16px">
         <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Empresa<input type="text" name="empresa" autocomplete="organization" style="height: 52px; padding: 0 16px; border-radius: 16px; border: 2px solid #E4DACB; background: #F7F2EA; font-size: 16px; color: #1C2541"></label>
         <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Pessoas na reestruturação<select name="volume" style="height: 52px; padding: 0 14px; border-radius: 16px; border: 2px solid #E4DACB; background: #F7F2EA; font-size: 16px; color: #1C2541"><option>Até 50</option><option>51 a 200</option><option>201 a 500</option><option>Mais de 500</option></select></label>
       </div>
-      <button type="button" style="margin-top: 6px; min-height: 60px; border: 0; border-radius: 999px; background: #FF5A1F; color: #10162A; font-size: 17px; font-weight: 700; cursor: pointer">Agendar conversa de 30 minutos</button>
+      <button type="submit" style="margin-top: 6px; min-height: 60px; border: 0; border-radius: 999px; background: #FF5A1F; color: #10162A; font-size: 17px; font-weight: 700; cursor: pointer">Agendar conversa de 30 minutos</button>
+      <p id="contato-status" role="status" aria-live="polite" hidden style="margin: 0; padding: 14px 18px; border-radius: 16px; background: #F7F2EA; font-size: 15px; font-weight: 600; line-height: 1.45"></p>
       <a href="https://wa.me/5511993405655?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20LayON%20e%20quero%20saber%20mais%20sobre%20o%20programa%20de%20transi%C3%A7%C3%A3o%20de%20carreira." target="_blank" rel="noopener" style="align-self: center; padding: 6px 4px; font-size: 15px; font-weight: 600; color: #1C2541">Prefere o WhatsApp? Chame a gente por lá</a>
     </form>
   </div>
@@ -610,5 +618,79 @@ input,select,button{font-family:'Inter',sans-serif}
 
 </div>
 <script>document.querySelectorAll('.nav-panel a').forEach(function(a){a.addEventListener('click',function(){var d=a.closest('details');if(d)d.removeAttribute('open');});});</script>
+<script>
+(function () {
+  var form = document.getElementById('contato-form');
+  var status = document.getElementById('contato-status');
+  var button = form.querySelector('button[type="submit"]');
+  var OK = 'Recebemos sua mensagem. Respondemos por e-mail.';
+  var FALHA = 'Não conseguimos enviar agora. Tente de novo ou escreva para contato@speakerspace.com.br';
+
+  function setErro(campo, texto) {
+    var erro = document.getElementById('erro-' + campo.name);
+    erro.textContent = texto;
+    erro.hidden = !texto;
+    if (texto) campo.setAttribute('aria-invalid', 'true');
+    else campo.removeAttribute('aria-invalid');
+  }
+
+  function validar() {
+    var nome = form.elements.nome, email = form.elements.email;
+    var valor = email.value.trim();
+    setErro(nome, nome.value.trim() ? '' : 'Informe seu nome.');
+    setErro(email, !valor ? 'Informe seu e-mail.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor) ? '' : 'Confira o e-mail: parece incompleto.');
+    var invalido = form.querySelector('[aria-invalid="true"]');
+    if (invalido) invalido.focus();
+    return !invalido;
+  }
+
+  function mostrar(texto, falha) {
+    status.textContent = texto;
+    status.className = falha ? 'falha' : '';
+    status.hidden = false;
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    status.hidden = true;
+    if (!validar()) return;
+    var f = form.elements;
+    var nome = f.nome.value.trim(), empresa = f.empresa.value.trim();
+    var dados = {
+      access_key: f.access_key.value,
+      from_name: f.from_name.value,
+      subject: 'Contato pelo site · ' + nome + (empresa ? ' · ' + empresa : ''),
+      'Nome': nome,
+      'Cargo': f.cargo.value.trim(),
+      email: f.email.value.trim(),
+      'Empresa': empresa,
+      'Pessoas na reestruturação': f.volume.value,
+      'Página': location.href,
+      'Enviado em': new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }) + ' (horário de Brasília)'
+    };
+    if (f.botcheck.checked) dados.botcheck = true;
+    button.disabled = true;
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(dados)
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.success) throw new Error(r.message);
+        form.reset();
+        mostrar(OK, false);
+      })
+      .catch(function () { mostrar(FALHA, true); })
+      .finally(function () { button.disabled = false; });
+  });
+
+  ['nome', 'email'].forEach(function (nome) {
+    form.elements[nome].addEventListener('input', function () {
+      if (this.getAttribute('aria-invalid')) setErro(this, '');
+    });
+  });
+})();
+</script>
 </body>
 </html>
