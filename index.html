@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LayON — Do layoff ao LayON</title>
-<meta name="description" content="Transição de carreira por assinatura para analistas, especialistas, coordenadores e gerentes. Cuidado humano em escala, com custo previsível para o RH.">
+<meta name="description" content="A LayON apoia empresas no desligamento da camada intermediária, de analistas a gerentes: líderes preparados para a conversa de saída e escuta, preparo e treino para cada profissional. Pacote anual, custo previsível.">
 <meta name="theme-color" content="#FF5A1F">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -12,610 +12,760 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="LayON — Do layoff ao LayON">
-<meta property="og:description" content="Transição de carreira por assinatura para analistas, especialistas, coordenadores e gerentes. Cuidado humano em escala, com custo previsível para o RH.">
+<meta property="og:description" content="Apoio às empresas no desligamento da camada intermediária. Líderes preparados, saída com dignidade e profissionais preparados em até duas semanas. Pacote anual, custo previsível.">
 <meta property="og:url" content="https://layon.ia.br/">
 <meta property="og:image" content="https://layon.ia.br/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
-body{margin:0;background:#FF5A1F}
+/* =========================================================
+   TOKENS
+   ========================================================= */
+:root{
+  --laranja:#FF5A1F; --profundo:#1C2541; --tinta:#10162A; --linho:#F7F2EA;
+  --pessego:#FBD9CB; --cinza:#5C6482; --nevoa:#C9CDD9; --azul2:#2B3556; --areia:#E4DACB;
+  --outfit:'Outfit',sans-serif; --inter:'Inter',sans-serif;
+  --pad-x:clamp(20px,4vw,40px); --pad-y:clamp(72px,9vw,136px);
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-a{color:#10162A}a:hover{opacity:0.82}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--laranja);font-family:var(--inter);color:var(--tinta);min-width:320px;overflow-x:hidden}
+img{max-width:100%}
+a{color:inherit}a:hover{opacity:.85}
 summary{list-style:none}summary::-webkit-details-marker{display:none}
-input,select,button{font-family:'Inter',sans-serif}
+input,select,button{font-family:var(--inter)}
+:focus-visible{outline:3px solid var(--profundo);outline-offset:3px}
+.bg-navy :focus-visible{outline-color:var(--laranja)}
+
+/* =========================================================
+   BASE DE LAYOUT
+   ========================================================= */
+.wrap{max-width:1280px;margin:0 auto;padding-left:var(--pad-x);padding-right:var(--pad-x)}
+.sec{padding-top:var(--pad-y);padding-bottom:var(--pad-y);position:relative;overflow:hidden}
+.bg-orange{background:var(--laranja);color:var(--tinta)}
+.bg-navy{background:var(--profundo);color:var(--linho)}
+.bg-white{background:#fff;color:var(--profundo)}
+.bg-linho{background:var(--linho);color:var(--profundo)}
+.split{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.split>*{min-width:0}
+.ring-deco{position:absolute;pointer-events:none}
+
+/* tipografia */
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow--muted{color:var(--cinza)}
+.bg-navy .eyebrow{color:var(--nevoa)}
+.h1{margin:30px 0 0;font-family:var(--outfit);font-weight:600;font-size:clamp(56px,9.2vw,136px);line-height:.9;letter-spacing:-.045em;color:#fff}
+.h2{margin:16px 0 0;font-family:var(--outfit);font-weight:600;font-size:clamp(36px,5.2vw,76px);line-height:.98;letter-spacing:-.04em}
+.h2--white{color:#fff}
+.lead{margin:24px 0 0;max-width:580px;font-size:clamp(17px,1.5vw,20px);line-height:1.55}
+.lead--muted{color:var(--cinza)}
+.bg-navy .lead--muted{color:var(--nevoa)}
+.hl{color:var(--laranja)}
+.hl-navy{color:var(--profundo)}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 28px;border-radius:999px;border:0;text-decoration:none;font-size:17px;font-weight:700;cursor:pointer;text-align:center}
+.btn--lg{min-height:64px;padding:0 32px;font-size:18px}
+.btn--dark{background:var(--profundo);color:#fff}
+.btn--light{background:#fff;color:var(--profundo)}
+.btn--orange{background:var(--laranja);color:var(--tinta)}
+.btn svg{flex:none}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+
+/* pílulas */
+.pill{display:inline-block;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.3}
+.pill--linho{background:var(--linho)}
+.pill--pessego{background:var(--pessego);color:var(--profundo)}
+.pill--navy{background:var(--profundo);color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+
+/* listas numeradas (híbrido / plataforma) */
+.numlist{margin:32px 0 0;padding:0;list-style:none}
+.numlist li{display:flex;gap:18px;padding:20px 0;border-top:2px solid rgba(16,22,42,.2)}
+.bg-navy .numlist li,.numlist--dark li{border-top-color:rgba(247,242,234,.14)}
+.numlist .n{flex:none;width:36px;font-family:var(--outfit);font-weight:700;font-size:22px}
+.numlist .t{font-size:16px;line-height:1.5}
+.numlist strong{display:block;font-size:19px;font-weight:700}
+
+/* =========================================================
+   HEADER / MENU
+   ========================================================= */
+.header{position:relative;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-top:24px;padding-bottom:24px}
+.header .logo img{height:38px;width:auto;display:block}
+.nav-desk{display:flex;flex-wrap:wrap;gap:24px;font-size:15px;font-weight:600}
+.nav-desk a,.nav-foot a{text-decoration:none}
+.header-actions{display:flex;align-items:center;gap:16px}
+.header-actions .entrar{text-decoration:none;font-size:16px;font-weight:600}
+.nav-mob{display:none;position:relative}
+.nav-mob summary{width:50px;height:50px;border-radius:50%;background:var(--profundo);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.nav-panel{position:absolute;right:0;top:62px;width:min(420px,calc(100vw - 40px));padding:12px;border-radius:28px;background:#fff;box-shadow:0 30px 60px -20px rgba(16,22,42,.45);display:flex;flex-direction:column;font-size:18px;font-weight:700}
+.nav-panel a{padding:14px 16px;border-radius:16px;color:var(--profundo);text-decoration:none}
+.nav-panel a:hover{background:var(--linho);opacity:1}
+.nav-panel .btn{margin-top:8px}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero-grid{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:clamp(24px,5vw,64px);padding-bottom:clamp(72px,8vw,112px);position:relative}
+.hero-copy{flex:1 1 600px;min-width:0}
+.hero-chip-top{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:#fff;color:var(--profundo);font-size:15px;font-weight:700}
+.hero-chip-top::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--laranja)}
+.hero-sub{margin:32px 0 0;max-width:600px;font-size:clamp(18px,1.6vw,22px);font-weight:500;line-height:1.5}
+.hero-copy .btns{margin-top:40px}
+.hero-mock{flex:1 1 420px;min-width:0;position:relative;min-height:640px;display:flex;justify-content:flex-end;align-items:center}
+
+/* mockup do celular (compartilhado) */
+.phone{position:relative;width:300px;height:620px;border-radius:48px;background:var(--tinta);padding:10px;box-shadow:0 50px 90px -40px rgba(16,22,42,.7)}
+.phone-screen{width:100%;height:100%;border-radius:38px;overflow:hidden;background:var(--linho);display:flex;flex-direction:column;color:var(--profundo)}
+.phone-tabs{margin-top:auto;background:var(--profundo);padding:10px 14px 14px;display:flex;justify-content:space-around;font-size:9px;color:var(--nevoa)}
+.phone-tabs span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.phone-tabs .on{color:var(--laranja);font-weight:700}
+
+/* cartão físico (compartilhado) */
+.biz-card{border-radius:20px;background:var(--profundo);color:var(--linho);padding:22px 24px;box-shadow:0 40px 70px -30px rgba(16,22,42,.75);overflow:hidden;display:flex;flex-direction:column}
+.biz-card>*{position:relative}
+.biz-card .ring-deco{position:absolute}
+
+.hero-card{position:absolute;left:0;bottom:36px;width:330px;height:208px;transform:rotate(-9deg)}
+.hero-chip{position:absolute;top:40px;left:24px;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:20px;background:#fff;color:var(--profundo);box-shadow:0 20px 40px -20px rgba(16,22,42,.5)}
+
+/* =========================================================
+   A) PIRÂMIDE
+   ========================================================= */
+.riscos{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.riscos span{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:var(--linho);font-size:15px;font-weight:700}
+.riscos span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--laranja)}
+.piramide{flex:1 1 440px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.piramide>div{padding:20px;border-radius:20px;background:var(--laranja);color:var(--tinta)}
+.piramide strong{display:block;font-size:18px}
+.piramide span{font-size:14px;font-weight:500}
+.piramide .topo{width:52%;min-width:200px;padding:16px;border:2px dashed #B6B9C6;background:none;color:var(--cinza)}
+.piramide .topo strong{color:var(--profundo);font-size:16px}
+.piramide .marca{margin:6px 0;padding:10px 20px;border-radius:999px;background:var(--profundo);color:#fff;font-size:15px;font-weight:700}
+.piramide .p2{width:68%;min-width:230px}
+.piramide .p3{width:84%;min-width:250px}
+.piramide .p4{width:100%}
+
+/* =========================================================
+   B) RODA DA SOLUÇÃO
+   ========================================================= */
+.roda-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:28px 56px}
+.roda-head>div:first-child{flex:1 1 560px;min-width:0}
+.roda-head .h2{font-size:clamp(36px,4.6vw,66px)}
+.roda-aside{flex:0 1 440px;min-width:0;padding-top:4px}
+.roda-aside p{margin:0 0 28px;font-size:18px;line-height:1.6;color:var(--cinza)}
+
+.roda{margin-top:56px}
+.roda-bg{display:none}
+.roda-centro{position:relative;overflow:hidden;border-radius:32px;background:var(--profundo);color:#fff;padding:40px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.roda-centro .icone{width:60px;height:60px}
+.roda-centro h3{margin:22px 0 0;max-width:280px;font-family:var(--outfit);font-weight:600;font-size:22px;line-height:1.18;letter-spacing:-.01em}
+.roda-centro p{margin:18px 0 0;font-size:14px;font-weight:500;line-height:1.5}
+.roda-centro p strong{display:block;color:var(--laranja)}
+
+.roda-lista{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.roda-card{padding:24px;border-radius:24px;background:#fff;color:var(--profundo);box-shadow:0 24px 48px -28px rgba(16,22,42,.35)}
+.roda-card .topo{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.roda-card .num{font-family:var(--outfit);font-weight:600;font-size:40px;line-height:1;letter-spacing:-.03em;color:var(--laranja)}
+.roda-card .tag{padding:6px 12px;border-radius:999px;background:var(--pessego);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.roda-card h3{margin:16px 0 0;font-family:var(--outfit);font-weight:600;font-size:21px;line-height:1.15;letter-spacing:-.01em}
+.roda-card p{margin:12px 0 0;font-size:15px;line-height:1.5;color:var(--cinza)}
+.roda-card .pills{margin-top:12px}
+.roda-card .pills .pill{padding:5px 10px;font-size:12px;font-weight:600}
+.roda-card--dark{background:var(--profundo);color:#fff}
+.roda-card--dark .tag{background:var(--azul2);color:#fff}
+.roda-card--dark p{color:var(--nevoa)}
+
+/* roda circular: só em telas largas */
+@media (min-width:1240px){
+  .roda{position:relative;width:1160px;height:794px;margin:72px auto 0}
+  .roda-bg{display:block;position:absolute;inset:0;width:100%;height:100%}
+  .roda-centro{position:absolute;left:400px;top:217px;width:360px;height:360px;border-radius:50%;padding:40px}
+  .roda-lista{display:block;margin:0}
+  .roda-card{position:absolute;width:310px;min-height:250px;z-index:2}
+  .roda-card.c1{left:774px;top:0}
+  .roda-card.c2{left:850px;top:272px}
+  .roda-card.c3{left:774px;top:544px}
+  .roda-card.c4{left:76px;top:544px}
+  .roda-card.c5{left:0;top:272px}
+  .roda-card.c6{left:76px;top:0}
+}
+
+/* =========================================================
+   C) HÍBRIDO
+   ========================================================= */
+.hibrido{display:flex;flex-wrap:wrap}
+.hibrido>div{flex:1 1 480px;min-width:0;padding:clamp(56px,7vw,112px) clamp(24px,5vw,80px);position:relative;overflow:hidden}
+.hibrido .inner{position:relative;max-width:520px}
+.hibrido .lado-gente .inner{margin-left:auto}
+.hibrido .h2{font-size:clamp(40px,5vw,72px);line-height:.95}
+.hibrido .sub{margin:20px 0 0;font-size:18px;line-height:1.5}
+.lado-gente .n{color:#fff}
+.lado-gente .t{font-weight:500}
+.lado-tec .n{color:var(--laranja)}
+.lado-tec .t{color:var(--nevoa)}
+.lado-tec strong{color:var(--linho)}
+.ponte{background:var(--tinta);color:var(--linho);text-align:center;padding:22px var(--pad-x);font-family:var(--outfit);font-weight:600;font-size:clamp(19px,2vw,26px);letter-spacing:-.01em}
+.ponte span{color:var(--laranja)}
+
+/* =========================================================
+   QUEM SOMOS
+   ========================================================= */
+.pessoa{margin-top:56px;display:flex;flex-wrap:wrap;border-radius:36px;overflow:hidden;background:#fff;color:var(--profundo)}
+.pessoa+.pessoa{margin-top:20px}
+.pessoa--rev{flex-direction:row-reverse}
+.pessoa .foto{flex:1 1 340px;min-height:460px;position:relative;background:var(--profundo)}
+.pessoa .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pessoa .foto .pill{position:absolute;left:20px;bottom:20px;padding:9px 16px;font-size:14px}
+.pessoa .bio{flex:1.6 1 460px;min-width:0;padding:clamp(26px,3.6vw,52px)}
+.pessoa h3{margin:0;font-family:var(--outfit);font-weight:600;font-size:clamp(30px,3.2vw,46px);line-height:1;letter-spacing:-.03em}
+.pessoa .cargo{margin-top:10px;font-size:16px;font-weight:700;color:var(--cinza)}
+.pessoa .destaque{margin:24px 0 0;padding:20px 22px;border-radius:22px;background:var(--pessego);font-size:17px;font-weight:500;line-height:1.55}
+.pessoa p{font-size:16px;line-height:1.6}
+.pessoa .pills{margin-top:22px}
+
+/* =========================================================
+   RESULTADOS PARA O RH
+   ========================================================= */
+.citacao{margin:20px 0 0;max-width:1080px;font-family:var(--outfit);font-weight:500;font-size:clamp(28px,3.6vw,52px);line-height:1.12;letter-spacing:-.025em}
+.ganhos{margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+@media (min-width:900px){.ganhos{grid-template-columns:repeat(3,1fr)}}
+.ganho{min-height:240px;padding:30px;border-radius:32px;display:flex;flex-direction:column}
+.ganho .tt{font-family:var(--outfit);font-weight:600;font-size:28px;line-height:1.05;letter-spacing:-.02em}
+.ganho p{margin:auto 0 0;padding-top:24px;font-size:16px;line-height:1.5}
+.ganho--o{background:var(--laranja);color:var(--tinta)}.ganho--o .tt{color:#fff}.ganho--o p{font-weight:600}
+.ganho--n{background:var(--profundo);color:var(--linho)}.ganho--n p{color:var(--nevoa)}
+.ganho--p{background:var(--pessego)}
+.ganho--l{background:var(--linho)}.ganho--l p{color:var(--cinza)}
+
+/* =========================================================
+   FAQ
+   ========================================================= */
+.faq{display:flex;flex-wrap:wrap;gap:40px 64px}
+.faq .h2{flex:1 1 320px;margin:0;font-size:clamp(38px,4.4vw,64px)}
+.faq-list{flex:2 1 560px;min-width:0;border-bottom:2px solid var(--profundo)}
+.faq details{border-top:2px solid var(--profundo);padding:22px 0}
+.faq summary{cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-family:var(--outfit);font-weight:600;font-size:clamp(19px,2vw,23px);line-height:1.25}
+.faq summary::after{content:"+";flex:none;color:var(--laranja);font-size:28px;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:12px 0 0;font-size:17px;line-height:1.6;color:var(--cinza)}
+
+/* =========================================================
+   MÍDIA
+   ========================================================= */
+.midia-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 56px}
+.midia-head>div{flex:1 1 560px;min-width:0}
+.midia-head img{height:64px;width:auto;padding:12px 18px;border-radius:16px;background:#fff}
+.materias{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.materia{position:relative;padding:clamp(26px,3vw,40px);border-radius:32px;background:#fff;color:var(--profundo);text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.materia:hover{opacity:1;transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(16,22,42,.35)}
+.materia--n{background:var(--profundo);color:var(--linho)}
+.materia .meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--cinza)}
+.materia--n .meta{color:var(--nevoa)}
+.materia h3{margin:20px 0 0;font-family:var(--outfit);font-weight:600;font-size:clamp(22px,1.9vw,27px);line-height:1.12;letter-spacing:-.02em}
+.materia p{margin:16px 0 28px;font-size:16px;line-height:1.6;color:var(--cinza)}
+.materia--n p{color:var(--nevoa)}
+.materia .ler{margin-top:auto;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--laranja)}
+.materia--w .ler{color:var(--profundo)}
+
+/* =========================================================
+   CONTATO
+   ========================================================= */
+.form{flex:1 1 420px;padding:clamp(24px,3vw,40px);border-radius:36px;background:#fff;color:var(--profundo);display:flex;flex-direction:column;gap:16px}
+.form .row{display:flex;flex-wrap:wrap;gap:16px}
+.form label{flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}
+.form > label{flex:0 0 auto}
+.form input:not([type=hidden]):not([type=checkbox]),.form select{height:52px;padding:0 16px;border-radius:16px;border:2px solid var(--areia);background:var(--linho);font-size:16px;color:var(--profundo);width:100%}
 .erro-campo{color:#B42318;font-size:13px;font-weight:600}
 [aria-invalid="true"]{border-color:#B42318!important}
+#contato-status{margin:0;padding:14px 18px;border-radius:16px;background:var(--linho);font-size:15px;font-weight:600;line-height:1.45}
 #contato-status.falha{color:#B42318}
-button[disabled]{opacity:0.6;cursor:wait!important}
-.nav-mob{display:none}
-@media (max-width:1260px){.nav-desk{display:none!important}.nav-mob{display:block}}
-@media (max-width:900px){.plat-ring{display:none}}
-.foot-end{padding-bottom:104px!important}
-@media (max-width:640px){.wa-label{display:none}.wa-float{padding:5px!important;right:14px!important;bottom:14px!important}.team-photo{min-height:400px!important}.hdr-cta{display:none!important}.hero-mock{padding-top:84px}.hero-chip{top:0!important;left:0!important}.plat-phone{flex-direction:column;align-items:center;padding-bottom:0!important}.plat-card{position:relative!important;margin-top:-48px;width:100%!important;max-width:320px}.card-stage{min-height:520px!important}}
+button[disabled]{opacity:.6;cursor:wait!important}
+.wa-box{margin-top:36px;max-width:480px;padding:26px;border-radius:28px;background:var(--azul2)}
+.btn--wa{background:#25D366;color:var(--tinta);padding:0 26px 0 8px}
+.wa-ico{flex:none;width:42px;height:42px;border-radius:50%;background:var(--tinta);display:flex;align-items:center;justify-content:center}
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+.footer-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;font-size:16px;font-weight:600;padding-top:64px}
+.nav-foot{flex:0 1 520px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:14px 32px}
+.valores{margin:20px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;font-size:14px;font-weight:700}
+.valores li{padding:9px 16px;border-radius:999px;background:var(--profundo);color:#fff}
+.foot-end{padding:22px 0 104px;border-top:2px solid rgba(16,22,42,.2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;font-weight:600}
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:50;display:inline-flex;align-items:center;gap:12px;padding:6px 22px 6px 6px;border-radius:999px;background:#fff;color:var(--profundo);text-decoration:none;font-size:15px;font-weight:700;box-shadow:0 16px 36px -10px rgba(16,22,42,.55)}
+.wa-float .wa-ico{width:50px;height:50px;background:#25D366}
+
+/* =========================================================
+   RESPONSIVO
+   ========================================================= */
+@media (max-width:1260px){.nav-desk,.header-actions .entrar{display:none!important}.nav-mob{display:block}}
+@media (max-width:760px){
+  .hero-mock{min-height:0;padding-top:84px;padding-bottom:150px;justify-content:center}
+  .hero-mock .phone{margin-right:0!important}
+  .hero-chip{top:0;left:0}
+  .hero-card{left:50%;bottom:20px;width:300px;margin-left:-150px}
+  .pessoa .foto{min-height:380px}
+}
+@media (max-width:640px){
+  .wa-float{padding:5px;right:14px;bottom:14px}
+  .wa-label{display:none}
+  .hdr-cta{display:none!important}
+  .btns .btn{width:100%}
+  .ganho{min-height:0}
+  .riscos span{font-size:14px;padding:10px 14px}
+}
+@media (max-width:380px){
+  .phone{transform:scale(.9);transform-origin:center top;margin-bottom:-60px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.materia{transition:none}}
 </style>
 </head>
 <body>
-<div style="font-family: 'Inter', sans-serif; color: #10162A; background: #FF5A1F; min-width: 320px; overflow-x: hidden">
 
-<!-- HERO -->
-<section style="position: relative; overflow: hidden; background: #FF5A1F">
-  <svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; width: 980px; height: 980px; right: -300px; top: 40px; pointer-events: none"><path d="M74.7 16A42 42 0 1 1 25.3 16" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="16" stroke-linecap="round"></path></svg>
-  <header style="position: relative; max-width: 1280px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
-    <a href="#topo" aria-label="LayON, início" style="display: flex"><img src="assets/img/logo-layon-sobre-laranja.svg" alt="LayON" style="height: 38px; width: auto; display: block"></a>
-    <nav class="nav-desk" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; font-weight: 600">
-      <a href="#empresas" style="text-decoration: none">Para empresas</a>
-      <a href="#profissionais" style="text-decoration: none">Para profissionais</a>
-      <a href="#como-funciona" style="text-decoration: none">Como funciona</a>
-      <a href="#plataforma" style="text-decoration: none">A plataforma</a>
-      <a href="#quem-somos" style="text-decoration: none">Quem somos</a>
-      <a href="#conteudo" style="text-decoration: none">Conteúdo</a>
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<section class="bg-orange" style="position:relative;overflow:hidden">
+  <svg class="ring-deco" viewBox="0 0 100 100" aria-hidden="true" style="width:980px;height:980px;right:-300px;top:40px"><path d="M74.7 16A42 42 0 1 1 25.3 16" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="16" stroke-linecap="round"/></svg>
+
+  <header class="wrap header">
+    <a class="logo" href="#topo" aria-label="LayON, início"><img src="assets/img/logo-layon-sobre-laranja.svg" alt="LayON"></a>
+    <nav class="nav-desk" aria-label="Principal">
+      <a href="#empresas">Para empresas</a>
+      <a href="#solucao">A solução</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#quem-somos">Quem somos</a>
+      <a href="#faq">Perguntas</a>
+      <a href="#midia">Na mídia</a>
     </nav>
-    <div style="display: flex; align-items: center; gap: 16px">
-      <a class="nav-desk" href="https://speakerspace.com.br" style="text-decoration: none; font-size: 16px; font-weight: 600">Entrar</a>
-      <a class="hdr-cta" href="#contato" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; border-radius: 999px; background: #1C2541; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 700">Fale com a gente</a>
+    <div class="header-actions">
+      <a class="entrar" href="https://speakerspace.com.br">Entrar</a>
+      <a class="btn btn--dark hdr-cta" href="#contato" style="min-height:50px;padding:0 26px;font-size:16px">Fale com a gente</a>
       <details class="nav-mob">
-        <summary aria-label="Abrir menu" style="width: 50px; height: 50px; border-radius: 50%; background: #1C2541; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
-        <nav class="nav-panel" aria-label="Menu" style="position: absolute; z-index: 30; top: 86px; left: clamp(20px, 4vw, 40px); right: clamp(20px, 4vw, 40px); max-width: 420px; margin-left: auto; padding: 12px; border-radius: 28px; background: #FFFFFF; box-shadow: 0 30px 60px -20px rgba(16,22,42,0.45); display: flex; flex-direction: column; font-size: 18px; font-weight: 700">
-          <a href="#empresas" style="padding: 14px 16px; border-radius: 16px; color: #1C2541; text-decoration: none">Para empresas</a>
-          <a href="#profissionais" style="padding: 14px 16px; border-radius: 16px; color: #1C2541; text-decoration: none">Para profissionais</a>
-          <a href="#como-funciona" style="padding: 14px 16px; border-radius: 16px; color: #1C2541; text-decoration: none">Como funciona</a>
-          <a href="#plataforma" style="padding: 14px 16px; border-radius: 16px; color: #1C2541; text-decoration: none">A plataforma</a>
-          <a href="#quem-somos" style="padding: 14px 16px; border-radius: 16px; color: #1C2541; text-decoration: none">Quem somos</a>
-          <a href="#conteudo" style="padding: 14px 16px; border-radius: 16px; color: #1C2541; text-decoration: none">Conteúdo</a>
-          <a href="https://speakerspace.com.br" style="padding: 14px 16px; border-radius: 16px; color: #1C2541; text-decoration: none">Entrar</a>
-          <a href="#contato" style="margin-top: 8px; padding: 16px; border-radius: 999px; background: #FF5A1F; color: #10162A; text-decoration: none; text-align: center">Fale com a gente</a>
+        <summary aria-label="Abrir menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <nav class="nav-panel" aria-label="Menu">
+          <a href="#empresas">Para empresas</a>
+          <a href="#solucao">A solução</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#quem-somos">Quem somos</a>
+      <a href="#faq">Perguntas</a>
+          <a href="#midia">Na mídia</a>
+          <a href="#faq-cartao">Recebi o cartão LayON</a>
+          <a href="https://speakerspace.com.br">Entrar</a>
+          <a class="btn btn--orange" href="#contato">Fale com a gente</a>
         </nav>
       </details>
     </div>
   </header>
 
-  <div id="topo" style="position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(32px, 5vw, 64px) clamp(20px, 4vw, 40px) clamp(72px, 8vw, 112px); display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
-    <div style="flex: 1 1 640px; min-width: 0">
-      <span style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; background: #FFFFFF; color: #1C2541; font-size: 15px; font-weight: 700"><span style="width: 9px; height: 9px; border-radius: 50%; background: #FF5A1F"></span>Transição de carreira por assinatura</span>
-      <h1 style="margin: 30px 0 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(60px, 9.2vw, 136px); line-height: 0.9; letter-spacing: -0.045em; color: #FFFFFF">Do layoff ao LayON.</h1>
-      <p style="margin: 32px 0 0; max-width: 580px; font-size: clamp(19px, 1.6vw, 22px); font-weight: 500; line-height: 1.5">Transição de carreira por assinatura para analistas, especialistas, coordenadores e gerentes. Cuidado humano em escala, com custo previsível para o RH.</p>
-      <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px">
-        <a href="#contato" style="display: inline-flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 32px; border-radius: 999px; background: #1C2541; color: #FFFFFF; text-decoration: none; font-size: 18px; font-weight: 700">Quero para minha empresa <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-        <a href="#profissionais" style="display: inline-flex; align-items: center; min-height: 64px; padding: 0 32px; border-radius: 999px; background: #FFFFFF; color: #1C2541; text-decoration: none; font-size: 18px; font-weight: 700">Sou profissional</a>
+  <div id="topo" class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="hero-chip-top">Apoio às empresas no desligamento</span>
+      <h1 class="h1">Do layoff ao LayON.</h1>
+      <p class="hero-sub">Desligamentos no radar? A LayON apoia a sua empresa na saída de analistas a gerentes, com cuidado humano e método. Pacote anual, custo previsível.</p>
+      <div class="btns">
+        <a class="btn btn--dark btn--lg" href="#contato">Quero para minha empresa <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--light btn--lg" href="#solucao">Ver como funciona</a>
       </div>
     </div>
 
-    <div class="hero-mock" style="flex: 1 1 420px; min-width: 0; position: relative; min-height: 640px; display: flex; justify-content: flex-end; align-items: center">
-      <!-- phone -->
-      <div style="position: relative; width: 300px; height: 620px; border-radius: 48px; background: #10162A; padding: 10px; box-shadow: 0 50px 90px -40px rgba(16,22,42,0.7); margin-right: 20px">
-        <div style="width: 100%; height: 100%; border-radius: 38px; overflow: hidden; background: #F7F2EA; position: relative; display: flex; flex-direction: column">
-          <div style="background: #FF5A1F; padding: 20px 16px 18px; border-radius: 0 0 26px 26px">
-            <div style="display: flex; justify-content: space-between; align-items: center"><img src="assets/img/logo-layon-sobre-laranja.svg" alt="" style="height: 18px; width: auto"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FBD9CB; color: #1C2541; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">CR</span></div>
-            <div style="margin-top: 16px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 26px; color: #1C2541; line-height: 1">Olá, Carla</div>
-            <div style="margin-top: 4px; font-size: 12px; font-weight: 600">Semana 3 da sua transição</div>
-            <div style="margin-top: 14px; padding: 16px; border-radius: 20px; background: #1C2541; color: #F7F2EA">
-              <div style="font-size: 9px; font-weight: 700; letter-spacing: 0.12em; color: #C9CDD9">SEU PRÓXIMO PASSO</div>
-              <div style="margin-top: 6px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 18px">Treino de entrevista</div>
-              <div style="margin-top: 6px; font-size: 11px; line-height: 1.45; color: #E3E5EC">“Conte sobre um projeto que não saiu como planejado.”</div>
-              <span style="margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px; border-radius: 999px; background: #FF5A1F; color: #10162A; font-size: 12px; font-weight: 700"><span style="width: 24px; height: 24px; border-radius: 50%; background: #1C2541; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="#F7F2EA"></path></svg></span>Começar treino</span>
+    <div class="hero-mock" aria-hidden="true">
+      <div class="phone" style="margin-right:20px">
+        <div class="phone-screen">
+          <div style="background:#FF5A1F;padding:20px 16px 18px;border-radius:0 0 26px 26px">
+            <div style="display:flex;justify-content:space-between;align-items:center"><img src="assets/img/logo-layon-sobre-laranja.svg" alt="" style="height:18px;width:auto"><span style="width:30px;height:30px;border-radius:50%;background:#FBD9CB;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">CR</span></div>
+            <div style="margin-top:16px;font-family:var(--outfit);font-weight:600;font-size:26px;line-height:1">Olá, Carla</div>
+            <div style="margin-top:4px;font-size:12px;font-weight:600">Dia 6 do seu preparo</div>
+            <div style="margin-top:14px;padding:16px;border-radius:20px;background:#1C2541;color:#F7F2EA">
+              <div style="font-size:9px;font-weight:700;letter-spacing:.12em;color:#C9CDD9">SEU PRÓXIMO PASSO</div>
+              <div style="margin-top:6px;font-family:var(--outfit);font-weight:500;font-size:18px">Treino de entrevista</div>
+              <div style="margin-top:6px;font-size:11px;line-height:1.45;color:#E3E5EC">“Conte sobre um projeto que não saiu como planejado.”</div>
+              <span style="margin-top:12px;display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:999px;background:#FF5A1F;color:#10162A;font-size:12px;font-weight:700"><span style="width:24px;height:24px;border-radius:50%;background:#1C2541;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#F7F2EA"/></svg></span>Começar treino</span>
             </div>
           </div>
-          <div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; color: #1C2541">
-            <div style="padding: 12px; border-radius: 16px; background: #FFFFFF">
-              <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700"><span>Sua jornada</span><span style="color: #5C6482">Etapa 3 de 5</span></div>
-              <div style="margin-top: 9px; display: flex; gap: 4px" aria-hidden="true"><span style="flex: 1; height: 5px; border-radius: 9px; background: #1C2541"></span><span style="flex: 1; height: 5px; border-radius: 9px; background: #1C2541"></span><span style="flex: 1; height: 5px; border-radius: 9px; background: #FF5A1F"></span><span style="flex: 1; height: 5px; border-radius: 9px; background: #E8DFD1"></span><span style="flex: 1; height: 5px; border-radius: 9px; background: #E8DFD1"></span></div>
-              <div style="margin-top: 8px; font-size: 11px">Agora: <strong>Currículo e LinkedIn</strong></div>
+          <div style="padding:12px 14px;display:flex;flex-direction:column;gap:9px">
+            <div style="padding:12px;border-radius:16px;background:#fff">
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700"><span>Sua jornada</span><span style="color:#5C6482">Etapa 3 de 5</span></div>
+              <div style="margin-top:9px;display:flex;gap:4px"><span style="flex:1;height:5px;border-radius:9px;background:#1C2541"></span><span style="flex:1;height:5px;border-radius:9px;background:#1C2541"></span><span style="flex:1;height:5px;border-radius:9px;background:#FF5A1F"></span><span style="flex:1;height:5px;border-radius:9px;background:#E8DFD1"></span><span style="flex:1;height:5px;border-radius:9px;background:#E8DFD1"></span></div>
+              <div style="margin-top:8px;font-size:11px">Agora: <strong>Currículo e LinkedIn</strong></div>
             </div>
-            <div style="padding: 11px 12px; border-radius: 16px; background: #FBD9CB; font-size: 11px"><strong style="display: block; font-size: 12px">Conversa com a psicóloga</strong>Quinta, 14h · por vídeo</div>
-            <div style="padding: 11px 12px; border-radius: 16px; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center; font-size: 11px"><span><strong style="display: block; font-size: 12px">Coordenação de Projetos</strong><span style="color: #5C6482">Indústria · São Paulo</span></span><span style="padding: 3px 8px; border-radius: 9px; background: #FF5A1F; color: #10162A; font-weight: 700">Nova</span></div>
+            <div style="padding:11px 12px;border-radius:16px;background:#FBD9CB;font-size:11px"><strong style="display:block;font-size:12px">Conversa com a psicóloga</strong>Quinta, 14h · por vídeo</div>
+            <div style="padding:11px 12px;border-radius:16px;background:#fff;display:flex;justify-content:space-between;align-items:center;font-size:11px"><span><strong style="display:block;font-size:12px">Coordenação de Projetos</strong><span style="color:#5C6482">Indústria · São Paulo</span></span><span style="padding:3px 8px;border-radius:9px;background:#FF5A1F;color:#10162A;font-weight:700">Nova</span></div>
           </div>
-          <div style="margin-top: auto; background: #1C2541; padding: 10px 14px 14px; display: flex; justify-content: space-around; font-size: 9px; color: #C9CDD9">
-            <span style="display: flex; flex-direction: column; align-items: center; gap: 3px; color: #FF5A1F; font-weight: 700"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20H4z"></path></svg>Início</span>
-            <span style="display: flex; flex-direction: column; align-items: center; gap: 3px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"></rect><path d="M10 9.5v5l4-2.5z"></path></svg>Treinos</span>
-            <span style="display: flex; flex-direction: column; align-items: center; gap: 3px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12" rx="2.5"></rect><path d="M9 7V5h6v2"></path></svg>Vagas</span>
-            <span style="display: flex; flex-direction: column; align-items: center; gap: 3px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"></circle><path d="M5 20c1-3.5 3.6-5 7-5s6 1.5 7 5"></path></svg>Perfil</span>
+          <div class="phone-tabs">
+            <span class="on"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20H4z"/></svg>Início</span>
+            <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M10 9.5v5l4-2.5z"/></svg>Treinos</span>
+            <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="12" rx="2.5"/><path d="M9 7V5h6v2"/></svg>Vagas</span>
+            <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-3.5 3.6-5 7-5s6 1.5 7 5"/></svg>Perfil</span>
           </div>
         </div>
       </div>
-      <!-- cartão -->
-      <div style="position: absolute; left: 0; bottom: 36px; width: 330px; height: 208px; border-radius: 20px; background: #1C2541; color: #F7F2EA; padding: 22px 24px; transform: rotate(-9deg); box-shadow: 0 40px 70px -30px rgba(16,22,42,0.75); overflow: hidden; display: flex; flex-direction: column">
-        <svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; width: 230px; height: 230px; right: -80px; bottom: -96px"><path d="M74.7 16A42 42 0 1 1 25.3 16" fill="none" stroke="#FF5A1F" stroke-width="16" stroke-linecap="round"></path><circle cx="50" cy="8" r="11" fill="#F7F2EA"></circle></svg>
-        <div style="position: relative; display: flex; justify-content: space-between; align-items: center"><img src="assets/img/logo-layon-negativo.svg" alt="LayON" style="height: 24px; width: auto"><span style="font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: #C9CDD9">BENEFÍCIO</span></div>
-        <div style="position: relative; margin-top: auto; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 19px; line-height: 1.15; max-width: 190px">Seu próximo passo começa aqui.</div>
-        <div style="position: relative; margin-top: 8px; font-size: 10px; color: #C9CDD9">Oferecido por [EMPRESA]</div>
+      <div class="biz-card hero-card">
+        <svg class="ring-deco" viewBox="0 0 100 100" style="width:230px;height:230px;right:-80px;bottom:-96px"><path d="M74.7 16A42 42 0 1 1 25.3 16" fill="none" stroke="#FF5A1F" stroke-width="16" stroke-linecap="round"/><circle cx="50" cy="8" r="11" fill="#F7F2EA"/></svg>
+        <div style="display:flex;justify-content:space-between;align-items:center"><img src="assets/img/logo-layon-negativo.svg" alt="" style="height:24px;width:auto"><span style="font-size:10px;font-weight:700;letter-spacing:.14em;color:#C9CDD9">BENEFÍCIO</span></div>
+        <div style="margin-top:auto;font-family:var(--outfit);font-weight:500;font-size:19px;line-height:1.15;max-width:190px">Seu próximo passo começa aqui.</div>
+        <div style="margin-top:8px;font-size:10px;color:#C9CDD9">Oferecido por [EMPRESA]</div>
       </div>
-      <!-- chip -->
-      <div class="hero-chip" style="position: absolute; top: 40px; left: 24px; display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px; border-radius: 20px; background: #FFFFFF; color: #1C2541; box-shadow: 0 20px 40px -20px rgba(16,22,42,0.5)">
-        <span style="width: 42px; height: 42px; border-radius: 50%; background: #1C2541; color: #F7F2EA; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-        <span><span style="display: block; font-weight: 700; font-size: 15px">Acolhimento feito</span><span style="display: block; font-size: 13px; color: #5C6482">Escuta com uma psicóloga</span></span>
+      <div class="hero-chip">
+        <span style="width:42px;height:42px;border-radius:50%;background:#1C2541;color:#F7F2EA;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span><span style="display:block;font-weight:700;font-size:15px">Acolhimento feito</span><span style="display:block;font-size:13px;color:#5C6482">Escuta com uma psicóloga</span></span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PÚBLICO -->
-<section aria-label="Para quem é" style="background: #1C2541; color: #FFFFFF">
-  <div style="max-width: 1280px; margin: 0 auto; padding: clamp(56px, 6vw, 88px) clamp(20px, 4vw, 40px)">
-    <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.14em; color: #C9CDD9">PARA A CAMADA INTERMEDIÁRIA DAS ORGANIZAÇÕES</div>
-    <p style="margin: 22px 0 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(32px, 4.4vw, 62px); line-height: 1.12; letter-spacing: -0.03em">Analistas plenos e seniores <span aria-hidden="true" style="color: #FF5A1F">●</span> Especialistas <span aria-hidden="true" style="color: #FF5A1F">●</span> Tech leads <span aria-hidden="true" style="color: #FF5A1F">●</span> Product owners <span aria-hidden="true" style="color: #FF5A1F">●</span> Coordenadores <span aria-hidden="true" style="color: #FF5A1F">●</span> Supervisores <span aria-hidden="true" style="color: #FF5A1F">●</span> Gerentes de área</p>
-  </div>
-</section>
-
-<!-- PROBLEMA -->
-<section id="empresas" style="background: #FFFFFF; color: #1C2541">
-  <div style="max-width: 1280px; margin: 0 auto; padding: clamp(80px, 9vw, 136px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-    <div style="flex: 1 1 560px; min-width: 0">
-      <h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(40px, 5.2vw, 76px); line-height: 0.98; letter-spacing: -0.04em">O outplacement cobre a diretoria. <span style="color: #FF5A1F">E quem está logo abaixo?</span></h2>
-      <p style="margin: 28px 0 0; max-width: 560px; font-size: 20px; line-height: 1.55; color: #5C6482">Quando uma grande empresa reestrutura, analistas, especialistas, coordenadores e gerentes saem sem um planejamento. A LayON leva o cuidado do outplacement para quem ele nunca alcançou.</p>
+<!-- =========================================================
+     A) O PROBLEMA + PIRÂMIDE
+     ========================================================= -->
+<section id="empresas" class="bg-white sec">
+  <div class="wrap split">
+    <div style="flex:1 1 560px">
+      <h2 class="h2" style="margin:0">O outplacement cobre a diretoria. <span class="hl">E quem está logo abaixo?</span></h2>
+      <p class="lead lead--muted">Quando a empresa reestrutura, ajusta o quadro ou faz desligamentos pontuais, analistas, especialistas, coordenadores e gerentes costumam sair sem apoio. E um desligamento mal conduzido custa mais que a rescisão.</p>
+      <div class="riscos" aria-label="O que está em jogo">
+        <span>Risco jurídico</span><span>Reputação nas redes</span><span>Clima de quem fica</span>
+      </div>
+      <p class="lead lead--muted" style="margin-top:24px">O outplacement executivo não cabe no orçamento para todo mundo. A LayON leva esse cuidado para quem ele nunca alcançou.</p>
     </div>
-    <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
-      <div style="width: 52%; min-width: 200px; padding: 16px; border-radius: 20px; border: 2px dashed #B6B9C6; color: #5C6482"><strong style="display: block; color: #1C2541; font-size: 16px">Diretoria, VPs e C-level</strong><span style="font-size: 14px">Outplacement executivo</span></div>
-      <span style="margin: 6px 0; padding: 10px 20px; border-radius: 999px; background: #1C2541; color: #FFFFFF; font-size: 15px; font-weight: 700">Aqui entra a LayON</span>
-      <div style="width: 68%; min-width: 230px; padding: 20px; border-radius: 20px; background: #FF5A1F; color: #10162A"><strong style="display: block; font-size: 18px">Média gestão</strong><span style="font-size: 14px; font-weight: 500">Gerentes de área e de departamento</span></div>
-      <div style="width: 84%; min-width: 250px; padding: 20px; border-radius: 20px; background: #FF5A1F; color: #10162A"><strong style="display: block; font-size: 18px">Liderança de primeira linha</strong><span style="font-size: 14px; font-weight: 500">Líderes de equipe, supervisores, coordenadores</span></div>
-      <div style="width: 100%; padding: 20px; border-radius: 20px; background: #FF5A1F; color: #10162A"><strong style="display: block; font-size: 18px">Profissionais experientes, técnicos e de projeto</strong><span style="font-size: 14px; font-weight: 500">Analistas, especialistas, engenheiros, tech leads, POs, KAMs</span></div>
+    <div class="piramide">
+      <div class="topo"><strong>Diretoria, VPs e C-level</strong><span>Outplacement executivo</span></div>
+      <span class="marca">Aqui entra a LayON</span>
+      <div class="p2"><strong>Média gestão</strong><span>Gerentes de área e de departamento</span></div>
+      <div class="p3"><strong>Liderança de primeira linha</strong><span>Líderes de equipe, supervisores, coordenadores</span></div>
+      <div class="p4"><strong>Profissionais experientes, técnicos e de projeto</strong><span>Analistas, especialistas, engenheiros, tech leads, POs, KAMs</span></div>
     </div>
   </div>
 </section>
 
-<!-- HÍBRIDO -->
-<section style="display: flex; flex-wrap: wrap">
-  <div style="flex: 1 1 480px; min-width: 0; background: #FF5A1F; padding: clamp(56px, 7vw, 112px) clamp(24px, 5vw, 80px); position: relative; overflow: hidden">
-    <svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; width: 420px; height: 420px; right: -150px; bottom: -170px"><path d="M74.7 16A42 42 0 1 1 25.3 16" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="16" stroke-linecap="round"></path></svg>
-    <div style="position: relative; max-width: 520px; margin-left: auto">
-      <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.14em">PSICÓLOGAS E ESPECIALISTAS</div>
-      <h2 style="margin: 16px 0 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(42px, 5vw, 72px); line-height: 0.95; letter-spacing: -0.04em; color: #FFFFFF">Gente que escuta.</h2>
-      <p style="margin: 20px 0 0; font-size: 18px; font-weight: 600; line-height: 1.5">Atendimento individual, do primeiro dia à última gravação.</p>
-      <ol style="margin: 32px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column">
-        <li style="display: flex; gap: 18px; padding: 20px 0; border-top: 2px solid rgba(16,22,42,0.2)"><span style="flex: none; width: 34px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 22px; color: #FFFFFF">01</span><span style="font-size: 16px; font-weight: 500; line-height: 1.5"><strong style="display: block; font-size: 19px; font-weight: 700">Acolhimento com psicólogas</strong>Escuta individual logo após o desligamento, para lidar com a saída antes de planejar o próximo passo.</span></li>
-        <li style="display: flex; gap: 18px; padding: 20px 0; border-top: 2px solid rgba(16,22,42,0.2)"><span style="flex: none; width: 34px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 22px; color: #FFFFFF">02</span><span style="font-size: 16px; font-weight: 500; line-height: 1.5"><strong style="display: block; font-size: 19px; font-weight: 700">Objetivo de carreira definido</strong>Com um especialista, a pessoa escolhe a direção: outra empresa, outra função ou outra área.</span></li>
-        <li style="display: flex; gap: 18px; padding: 20px 0; border-top: 2px solid rgba(16,22,42,0.2)"><span style="flex: none; width: 34px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 22px; color: #FFFFFF">03</span><span style="font-size: 16px; font-weight: 500; line-height: 1.5"><strong style="display: block; font-size: 19px; font-weight: 700">Currículo e LinkedIn revisados</strong>Ajustados por especialista para o objetivo escolhido, mostrando resultados e não só cargos.</span></li>
-        <li style="display: flex; gap: 18px; padding: 20px 0; border-top: 2px solid rgba(16,22,42,0.2)"><span style="flex: none; width: 34px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 22px; color: #FFFFFF">04</span><span style="font-size: 16px; font-weight: 500; line-height: 1.5"><strong style="display: block; font-size: 19px; font-weight: 700">Análise final de comunicação</strong>Ao fim das gravações, um especialista em comunicação entrega uma análise detalhada dos pontos fortes e do que melhorar.</span></li>
+<!-- =========================================================
+     B) A RODA DA SOLUÇÃO
+     ========================================================= -->
+<section id="solucao" class="bg-linho sec">
+  <div class="wrap">
+    <div class="roda-head">
+      <div>
+        <div class="eyebrow">A roda da solução</div>
+        <h2 class="h2">Antes, durante e <span class="hl">depois da saída.</span></h2>
+      </div>
+      <div class="roda-aside">
+        <p>Da conversa de saída ao próximo passo, cada momento tem cuidado e método. Um único pacote anual cobre os líderes, cada profissional que sai e a própria empresa. E o que começa bem volta para a empresa.</p>
+        <a class="btn btn--dark" href="#contato">Quero para minha empresa <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="roda">
+      <!-- anel e conectores: aparecem só no layout circular (telas ≥ 1240px) -->
+      <svg class="roda-bg" viewBox="0 0 1160 794" aria-hidden="true">
+        <circle cx="580" cy="397" r="270" fill="#FBD9CB"/>
+        <path d="M751.5 169.4 A285 285 0 1 1 408.5 169.4" fill="none" stroke="#FF5A1F" stroke-width="30" stroke-linecap="round"/>
+        <g stroke="#B99A8E" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round">
+          <line x1="580" y1="397" x2="231" y2="125"/><line x1="580" y1="397" x2="155" y2="397"/><line x1="580" y1="397" x2="231" y2="669"/>
+          <line x1="580" y1="397" x2="929" y2="125"/><line x1="580" y1="397" x2="1005" y2="397"/><line x1="580" y1="397" x2="929" y2="669"/>
+        </g>
+        <circle cx="580" cy="397" r="196" fill="#EBCFC3"/>
+      </svg>
+
+      <div class="roda-centro">
+        <svg class="icone" viewBox="0 0 100 100" aria-hidden="true"><path d="M74.7 16A42 42 0 1 1 25.3 16" fill="none" stroke="#F7F2EA" stroke-width="10" stroke-linecap="round" transform="rotate(35 50 50)"/><circle cx="50" cy="50" r="10" fill="#FF5A1F"/></svg>
+        <h3>Apoio à sua empresa no desligamento da camada intermediária</h3>
+        <p>Não prometemos recolocação. <strong>Prometemos preparo.</strong></p>
+      </div>
+
+      <ol class="roda-lista">
+        <li class="roda-card c1">
+          <div class="topo"><span class="num">01</span><span class="tag">Antes da saída</span></div>
+          <h3>Líderes preparados</h3>
+          <p>Módulo para quem conduz o desligamento: o que dizer e o que evitar.</p>
+        </li>
+        <li class="roda-card c2">
+          <div class="topo"><span class="num">02</span><span class="tag">Na saída</span></div>
+          <h3>Cartão da conversa de saída</h3>
+          <p>O líder entrega e o QR code ativa o apoio no mesmo dia.</p>
+        </li>
+        <li class="roda-card c3">
+          <div class="topo"><span class="num">03</span><span class="tag">Até 2 semanas</span></div>
+          <h3>Preparo com método</h3>
+          <p>Treino com IA até o vídeo pronto, com escuta e devolutiva de:</p>
+          <div class="pills"><span class="pill pill--pessego">Psicóloga</span><span class="pill pill--pessego">Especialista em R&amp;S</span><span class="pill pill--pessego">Especialista em comunicação</span></div>
+        </li>
+        <li class="roda-card c4">
+          <div class="topo"><span class="num">04</span><span class="tag">Depois</span></div>
+          <h3>3 meses de continuidade</h3>
+          <p>Vagas selecionadas e a plataforma aberta para seguir treinando.</p>
+        </li>
+        <li class="roda-card c5">
+          <div class="topo"><span class="num">05</span><span class="tag">Rede</span></div>
+          <h3>Banco de talentos</h3>
+          <p>Profissionais preparados indicados às empresas da rede, sem custo adicional.</p>
+        </li>
+        <li class="roda-card roda-card--dark c6">
+          <div class="topo"><span class="num">06</span><span class="tag">Resultado</span></div>
+          <h3>O que a empresa ganha</h3>
+          <p>Marca empregadora protegida, clima preservado e custo previsível.</p>
+        </li>
       </ol>
     </div>
   </div>
-  <div style="flex: 1 1 480px; min-width: 0; background: #1C2541; color: #F7F2EA; padding: clamp(56px, 7vw, 112px) clamp(24px, 5vw, 80px)">
-    <div style="max-width: 520px">
-      <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.14em; color: #C9CDD9">PLATAFORMA LAYON</div>
-      <h2 style="margin: 16px 0 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(42px, 5vw, 72px); line-height: 0.95; letter-spacing: -0.04em">Tecnologia que treina<span style="color: #FF5A1F">.</span></h2>
-      <p style="margin: 20px 0 0; font-size: 18px; line-height: 1.5; color: #C9CDD9">Treino sob medida, no ritmo de cada pessoa.</p>
-      <ol style="margin: 32px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column">
-        <li style="display: flex; gap: 18px; padding: 20px 0; border-top: 2px solid rgba(247,242,234,0.14)"><span style="flex: none; width: 34px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 22px; color: #FF5A1F">01</span><span style="font-size: 16px; line-height: 1.5; color: #C9CDD9"><strong style="display: block; font-size: 19px; color: #F7F2EA">Histórias que viram argumento</strong>Uma conversa por voz levanta conquistas e projetos que sustentam a entrevista.</span></li>
-        <li style="display: flex; gap: 18px; padding: 20px 0; border-top: 2px solid rgba(247,242,234,0.14)"><span style="flex: none; width: 34px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 22px; color: #FF5A1F">02</span><span style="font-size: 16px; line-height: 1.5; color: #C9CDD9"><strong style="display: block; font-size: 19px; color: #F7F2EA">Arquétipo de comunicação</strong>Revela o jeito natural de se comunicar e como usá-lo na fala, na postura e nos gestos.</span></li>
-        <li style="display: flex; gap: 18px; padding: 20px 0; border-top: 2px solid rgba(247,242,234,0.14)"><span style="flex: none; width: 34px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 22px; color: #FF5A1F">03</span><span style="font-size: 16px; line-height: 1.5; color: #C9CDD9"><strong style="display: block; font-size: 19px; color: #F7F2EA">Roteiro de apresentação</strong>Montado a partir das histórias, para a vaga ou o objetivo escolhido, com tempo de fala.</span></li>
-        <li style="display: flex; gap: 18px; padding: 20px 0; border-top: 2px solid rgba(247,242,234,0.14)"><span style="flex: none; width: 34px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 22px; color: #FF5A1F">04</span><span style="font-size: 16px; line-height: 1.5; color: #C9CDD9"><strong style="display: block; font-size: 19px; color: #F7F2EA">Treino em vídeo, take a take</strong>Teleprompter e análise de conteúdo, entonação e linguagem verbal e não verbal, até o vídeo de apresentação pronto.</span></li>
-        <li style="display: flex; gap: 18px; padding: 20px 0; border-top: 2px solid rgba(247,242,234,0.14)"><span style="flex: none; width: 34px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 22px; color: #FF5A1F">05</span><span style="font-size: 16px; line-height: 1.5; color: #C9CDD9"><strong style="display: block; font-size: 19px; color: #F7F2EA">Vagas selecionadas</strong>Três meses de vagas escolhidas pelo perfil e pelo objetivo de carreira.</span></li>
+</section>
+
+<!-- =========================================================
+     C) MODELO HÍBRIDO
+     ========================================================= -->
+<section id="como-funciona" class="hibrido" aria-label="Modelo híbrido: especialistas e tecnologia">
+  <div class="lado-gente bg-orange">
+    <svg class="ring-deco" viewBox="0 0 100 100" aria-hidden="true" style="width:420px;height:420px;right:-150px;bottom:-170px"><path d="M74.7 16A42 42 0 1 1 25.3 16" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="16" stroke-linecap="round"/></svg>
+    <div class="inner">
+      <div class="eyebrow">Especialistas</div>
+      <h2 class="h2 h2--white">Gente que escuta.</h2>
+      <p class="sub" style="font-weight:600">Quem escuta, avalia e orienta são pessoas. Atendimento individual, do primeiro dia à última gravação.</p>
+      <ol class="numlist">
+        <li><span class="n">01</span><span class="t"><strong>Escuta com psicóloga</strong>Acolhimento individual logo após o desligamento, para lidar com a saída antes de planejar o próximo passo. Ninguém começa por uma tela.</span></li>
+        <li><span class="n">02</span><span class="t"><strong>Direção com especialista em R&amp;S</strong>Quem conhece o lado de quem contrata ajuda a definir o objetivo: outra empresa, outra função ou outra área.</span></li>
+        <li><span class="n">03</span><span class="t"><strong>Currículo e LinkedIn revisados</strong>Ajustados para o objetivo escolhido, mostrando resultados e não só cargos.</span></li>
+        <li><span class="n">04</span><span class="t"><strong>Devolutiva de especialista em comunicação</strong>Ao fim das gravações, uma análise detalhada dos pontos fortes e do que melhorar.</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="lado-tec bg-navy">
+    <div class="inner">
+      <div class="eyebrow">Plataforma LayON</div>
+      <h2 class="h2">Tecnologia que treina<span class="hl">.</span></h2>
+      <p class="sub" style="color:var(--nevoa)">Treino sob medida, no ritmo de cada pessoa, com inteligência artificial.</p>
+      <ol class="numlist numlist--dark">
+        <li><span class="n">01</span><span class="t"><strong>Histórias que viram argumento</strong>Uma conversa por voz levanta conquistas e projetos que sustentam a entrevista.</span></li>
+        <li><span class="n">02</span><span class="t"><strong>Arquétipo de comunicação</strong>Revela o jeito natural de se comunicar e como usá-lo na fala, na postura e nos gestos.</span></li>
+        <li><span class="n">03</span><span class="t"><strong>Roteiro de apresentação</strong>Montado a partir das histórias, para a vaga ou o objetivo escolhido, com tempo de fala.</span></li>
+        <li><span class="n">04</span><span class="t"><strong>Treino em vídeo, take a take</strong>Teleprompter e análise de conteúdo, entonação e linguagem verbal e não verbal, até o vídeo de apresentação pronto.</span></li>
       </ol>
     </div>
   </div>
 </section>
+<p class="ponte">Escuta humana primeiro. <span>Treino com tecnologia depois.</span></p>
 
-<!-- COMO FUNCIONA -->
-<section id="como-funciona" style="background: #FF5A1F">
-  <div style="max-width: 1280px; margin: 0 auto; padding: clamp(80px, 9vw, 136px) clamp(20px, 4vw, 40px)">
-    <h2 style="margin: 0; max-width: 900px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(40px, 5.2vw, 76px); line-height: 0.98; letter-spacing: -0.04em; color: #FFFFFF">Cinco etapas até o próximo passo.</h2>
-    <ol style="list-style: none; margin: 56px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px">
-      <li style="flex: 1 1 210px; min-width: 0; padding: 28px 24px; border-radius: 32px; background: #FFFFFF; color: #1C2541; display: flex; flex-direction: column; gap: 12px">
-        <span style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 64px; line-height: 1; letter-spacing: -0.04em; color: #FF5A1F">01</span>
-        <span style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.1">Acolhimento</span>
-        <span style="font-size: 15px; line-height: 1.5; color: #5C6482; flex: 1">Escuta individual com nossas psicólogas. Ninguém começa por uma tela.</span>
-        <span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: #FBD9CB; font-size: 13px; font-weight: 700">Psicólogas</span>
-      </li>
-      <li style="flex: 1 1 210px; min-width: 0; padding: 28px 24px; border-radius: 32px; background: #FFFFFF; color: #1C2541; display: flex; flex-direction: column; gap: 12px">
-        <span style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 64px; line-height: 1; letter-spacing: -0.04em; color: #FF5A1F">02</span>
-        <span style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.1">Objetivo de carreira</span>
-        <span style="font-size: 15px; line-height: 1.5; color: #5C6482; flex: 1">Outra empresa, outra função ou outra área: a pessoa define para onde vai.</span>
-        <span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: #FBD9CB; font-size: 13px; font-weight: 700">Especialista</span>
-      </li>
-      <li style="flex: 1 1 210px; min-width: 0; padding: 28px 24px; border-radius: 32px; background: #FFFFFF; color: #1C2541; display: flex; flex-direction: column; gap: 12px">
-        <span style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 64px; line-height: 1; letter-spacing: -0.04em; color: #FF5A1F">03</span>
-        <span style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.1">Currículo e LinkedIn</span>
-        <span style="font-size: 15px; line-height: 1.5; color: #5C6482; flex: 1">Revisão com especialista para o valor aparecer no papel.</span>
-        <span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: #FBD9CB; font-size: 13px; font-weight: 700">Especialista</span>
-      </li>
-      <li style="flex: 1 1 210px; min-width: 0; padding: 28px 24px; border-radius: 32px; background: #FFFFFF; color: #1C2541; display: flex; flex-direction: column; gap: 12px">
-        <span style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 64px; line-height: 1; letter-spacing: -0.04em; color: #FF5A1F">04</span>
-        <span style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.1">Histórias e roteiro</span>
-        <span style="font-size: 15px; line-height: 1.5; color: #5C6482; flex: 1">Conversa por voz, arquétipo de comunicação e roteiro da apresentação.</span>
-        <span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: #1C2541; color: #FFFFFF; font-size: 13px; font-weight: 700">Tecnologia</span>
-      </li>
-      <li style="flex: 1 1 210px; min-width: 0; padding: 28px 24px; border-radius: 32px; background: #FFFFFF; color: #1C2541; display: flex; flex-direction: column; gap: 12px">
-        <span style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 64px; line-height: 1; letter-spacing: -0.04em; color: #FF5A1F">05</span>
-        <span style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.1">Treino de entrevistas</span>
-        <span style="font-size: 15px; line-height: 1.5; color: #5C6482; flex: 1">Vídeo com teleprompter e análise a cada take. No fim, um especialista em comunicação analisa os pontos fortes e o que melhorar.</span>
-        <span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: #1C2541; color: #FFFFFF; font-size: 13px; font-weight: 700">Tecnologia + especialista</span>
-      </li>
-    </ol>
-    <div style="margin-top: 14px; padding: 28px clamp(24px, 3vw, 40px); border-radius: 32px; background: #1C2541; color: #FFFFFF; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
-      <span style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -0.02em">Cada pessoa sai com</span>
-      <span style="padding: 14px 22px; border-radius: 999px; background: #FF5A1F; color: #10162A; font-size: 17px; font-weight: 700">Vídeo de apresentação pronto</span>
-      <span style="padding: 14px 22px; border-radius: 999px; background: #FFFFFF; color: #1C2541; font-size: 17px; font-weight: 700">Análise de um especialista em comunicação</span>
-      <span style="padding: 14px 22px; border-radius: 999px; background: #FFFFFF; color: #1C2541; font-size: 17px; font-weight: 700">3 meses de vagas selecionadas</span>
-    </div>
-  </div>
-</section>
-
-<!-- PLATAFORMA -->
-<section id="plataforma" style="background: #1C2541; color: #F7F2EA; position: relative; overflow: hidden">
-  <svg class="plat-ring" viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; width: 900px; height: 900px; right: -220px; top: -60px; pointer-events: none"><path d="M74.7 16A42 42 0 1 1 25.3 16" fill="none" stroke="#FF5A1F" stroke-width="16" stroke-linecap="round"></path><circle cx="50" cy="8" r="11" fill="#F7F2EA"></circle></svg>
-  <div style="position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(80px, 9vw, 136px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-    <div style="flex: 1 1 520px; min-width: 0">
-      <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.14em; color: #C9CDD9">A PLATAFORMA</div>
-      <h2 style="margin: 16px 0 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(40px, 5.2vw, 76px); line-height: 0.98; letter-spacing: -0.04em">Treino de entrevista, <span style="color: #FF5A1F">take a take.</span></h2>
-      <ol style="margin: 40px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column">
-        <li style="display: flex; gap: 22px; padding: 20px 0; border-top: 2px solid rgba(247,242,234,0.14)"><span style="flex: none; width: 44px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 22px; color: #FF5A1F">01</span><span style="font-size: 18px; line-height: 1.45"><strong style="display: block">Suas histórias, numa conversa por voz</strong><span style="color: #C9CDD9">A base de tudo o que vem depois.</span></span></li>
-        <li style="display: flex; gap: 22px; padding: 20px 0; border-top: 2px solid rgba(247,242,234,0.14)"><span style="flex: none; width: 44px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 22px; color: #FF5A1F">02</span><span style="font-size: 18px; line-height: 1.45"><strong style="display: block">Arquétipo e roteiro</strong><span style="color: #C9CDD9">O seu jeito de se comunicar vira uma apresentação.</span></span></li>
-        <li style="display: flex; gap: 22px; padding: 20px 0; border-top: 2px solid rgba(247,242,234,0.14)"><span style="flex: none; width: 44px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 22px; color: #FF5A1F">03</span><span style="font-size: 18px; line-height: 1.45"><strong style="display: block">Vídeo com teleprompter e análise a cada take</strong><span style="color: #C9CDD9">Conteúdo, entonação, linguagem verbal e não verbal.</span></span></li>
-        <li style="display: flex; gap: 22px; padding: 20px 0; border-top: 2px solid rgba(247,242,234,0.14); border-bottom: 2px solid rgba(247,242,234,0.14)"><span style="flex: none; width: 44px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 22px; color: #FF5A1F">04</span><span style="font-size: 18px; line-height: 1.45"><strong style="display: block">Análise final de um especialista em comunicação</strong><span style="color: #C9CDD9">No fim das gravações, uma análise detalhada dos pontos fortes e do que melhorar.</span></span></li>
-      </ol>
-    </div>
-    <div class="plat-phone" style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center; position: relative; padding-bottom: 40px">
-      <div style="position: relative; width: 320px; height: 650px; border-radius: 50px; background: #10162A; padding: 10px; box-shadow: 0 50px 90px -40px rgba(0,0,0,0.7)">
-        <div style="width: 100%; height: 100%; border-radius: 40px; overflow: hidden; background: #F7F2EA; display: flex; flex-direction: column; color: #1C2541">
-          <div style="background: #FF5A1F; padding: 20px 18px 20px; border-radius: 0 0 28px 28px">
-            <div style="display: flex; justify-content: space-between; align-items: center"><span style="padding: 5px 12px; border-radius: 999px; background: #1C2541; color: #FFFFFF; font-size: 11px; font-weight: 700">Take 7</span><span style="font-size: 11px; font-weight: 700">Treino de entrevista</span></div>
-            <div style="margin-top: 14px; display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 76px; line-height: 0.9; letter-spacing: -0.04em; color: #FFFFFF">78</span><span style="font-size: 13px; font-weight: 700; color: #10162A">de 100<br>+12 desde o take 6</span></div>
-            <div style="margin-top: 14px; height: 8px; border-radius: 9px; background: rgba(16,22,42,0.2)"><div style="width: 78%; height: 8px; border-radius: 9px; background: #1C2541"></div></div>
-          </div>
-          <div style="padding: 14px; display: flex; flex-direction: column; gap: 10px">
-            <div style="padding: 13px; border-radius: 18px; background: #FFFFFF; border: 2px solid #FF5A1F">
-              <div style="font-size: 9px; font-weight: 700; letter-spacing: 0.12em; color: #5C6482">SEU FOCO PARA O PRÓXIMO TAKE</div>
-              <div style="margin-top: 5px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 16px; line-height: 1.15">Feche o projeto com o resultado</div>
-              <div style="margin-top: 5px; font-size: 11px; line-height: 1.45; color: #5C6482">Termine com o que mudou: prazo, custo ou equipe.</div>
-            </div>
-            <div style="padding: 13px; border-radius: 18px; background: #FFFFFF; display: flex; flex-direction: column; gap: 9px; font-size: 11px">
-              <div><div style="display: flex; justify-content: space-between"><span>Conteúdo</span><strong>82</strong></div><div style="margin-top: 4px; height: 5px; border-radius: 9px; background: #EDE5D8"><div style="width: 82%; height: 5px; border-radius: 9px; background: #1C2541"></div></div></div>
-              <div><div style="display: flex; justify-content: space-between"><span>Coerência com o arquétipo</span><strong>76</strong></div><div style="margin-top: 4px; height: 5px; border-radius: 9px; background: #EDE5D8"><div style="width: 76%; height: 5px; border-radius: 9px; background: #1C2541"></div></div></div>
-              <div><div style="display: flex; justify-content: space-between"><span>Entonação</span><strong>71</strong></div><div style="margin-top: 4px; height: 5px; border-radius: 9px; background: #EDE5D8"><div style="width: 71%; height: 5px; border-radius: 9px; background: #FF5A1F"></div></div></div>
-              <div><div style="display: flex; justify-content: space-between"><span>Linguagem verbal</span><strong>80</strong></div><div style="margin-top: 4px; height: 5px; border-radius: 9px; background: #EDE5D8"><div style="width: 80%; height: 5px; border-radius: 9px; background: #1C2541"></div></div></div>
-              <div><div style="display: flex; justify-content: space-between"><span>Linguagem não verbal</span><strong>74</strong></div><div style="margin-top: 4px; height: 5px; border-radius: 9px; background: #EDE5D8"><div style="width: 74%; height: 5px; border-radius: 9px; background: #1C2541"></div></div></div>
-            </div>
-            <span style="padding: 12px; border-radius: 999px; background: #1C2541; color: #FFFFFF; font-size: 12px; font-weight: 700; text-align: center">Gravar take 8</span>
-          </div>
-          <div style="margin-top: auto; background: #1C2541; padding: 10px 14px 14px; display: flex; justify-content: space-around; font-size: 9px; color: #C9CDD9">
-            <span style="display: flex; flex-direction: column; align-items: center; gap: 3px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20H4z"></path></svg>Início</span>
-            <span style="display: flex; flex-direction: column; align-items: center; gap: 3px; color: #FF5A1F; font-weight: 700"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"></rect><path d="M10 9.5v5l4-2.5z"></path></svg>Treinos</span>
-            <span style="display: flex; flex-direction: column; align-items: center; gap: 3px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12" rx="2.5"></rect><path d="M9 7V5h6v2"></path></svg>Vagas</span>
-            <span style="display: flex; flex-direction: column; align-items: center; gap: 3px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"></circle><path d="M5 20c1-3.5 3.6-5 7-5s6 1.5 7 5"></path></svg>Perfil</span>
-          </div>
-        </div>
+<!-- =========================================================
+     QUEM SOMOS
+     ========================================================= -->
+<section id="quem-somos" class="bg-orange sec">
+  <svg class="ring-deco" viewBox="0 0 100 100" aria-hidden="true" style="width:760px;height:760px;left:-300px;top:-220px"><path d="M74.7 16A42 42 0 1 1 25.3 16" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="16" stroke-linecap="round"/></svg>
+  <div class="wrap" style="position:relative">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 56px">
+      <div style="flex:1 1 560px;min-width:0">
+        <div class="eyebrow">Quem somos</div>
+        <h2 class="h2 h2--white">Gente experiente do começo ao fim.</h2>
       </div>
-      <div class="plat-card" style="position: absolute; left: 0; bottom: 0; width: 280px; padding: 20px; border-radius: 24px; background: #FFFFFF; color: #1C2541; box-shadow: 0 30px 60px -24px rgba(0,0,0,0.6)">
-        <div style="display: flex; align-items: center; gap: 12px">
-          <span style="width: 40px; height: 40px; border-radius: 50%; background: #FBD9CB; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C2541" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"></path></svg></span>
-          <span><strong style="display: block; font-size: 15px">Análise do especialista</strong><span style="font-size: 12px; color: #5C6482">Especialista em comunicação</span></span>
-        </div>
-        <div style="margin-top: 14px; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: #5C6482">PONTOS FORTES</div>
-        <div style="margin-top: 6px; display: flex; flex-direction: column; gap: 5px; font-size: 13px">
-          <span style="display: flex; gap: 8px; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1C2541" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Abertura clara e objetiva</span>
-          <span style="display: flex; gap: 8px; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1C2541" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Olhar firme na câmera</span>
-        </div>
-        <div style="margin-top: 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: #5C6482">PARA MELHORAR</div>
-        <div style="margin-top: 6px; display: flex; flex-direction: column; gap: 5px; font-size: 13px">
-          <span style="display: flex; gap: 8px; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Fechar o projeto com o resultado</span>
-          <span style="display: flex; gap: 8px; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Pausar antes dos números</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- QUEM SOMOS -->
-<section id="quem-somos" style="background: #FF5A1F; position: relative; overflow: hidden">
-  <svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; width: 760px; height: 760px; left: -300px; top: -220px; pointer-events: none"><path d="M74.7 16A42 42 0 1 1 25.3 16" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="16" stroke-linecap="round"></path></svg>
-  <div style="position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(80px, 9vw, 136px) clamp(20px, 4vw, 40px)">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 56px">
-      <div style="flex: 1 1 560px; min-width: 0">
-        <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.14em">QUEM SOMOS</div>
-        <h2 style="margin: 16px 0 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(40px, 5.2vw, 76px); line-height: 0.98; letter-spacing: -0.04em; color: #FFFFFF">Gente experiente do começo ao fim.</h2>
-      </div>
-      <p style="flex: 0 1 420px; min-width: 0; margin: 0; font-size: 20px; font-weight: 600; line-height: 1.5">Do acolhimento à análise final das gravações, cada etapa tem alguém que conhece o desligamento de perto.</p>
+      <p style="flex:0 1 420px;min-width:0;margin:0;font-size:20px;font-weight:600;line-height:1.5">Da escuta à devolutiva final das gravações, cada etapa tem alguém que conhece o desligamento de perto.</p>
     </div>
 
-    <article style="margin-top: 56px; display: flex; flex-wrap: wrap; border-radius: 36px; overflow: hidden; background: #FFFFFF; color: #1C2541">
-      <div class="team-photo" style="flex: 1 1 340px; min-height: 460px; position: relative; background: #1C2541">
-        <img src="assets/img/anderson-mendes.jpg" alt="Anderson Mendes" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 22%">
-        <span style="position: absolute; left: 20px; bottom: 20px; padding: 9px 16px; border-radius: 999px; background: #1C2541; color: #FFFFFF; font-size: 14px; font-weight: 700">Análise final das gravações</span>
+    <article class="pessoa">
+      <div class="foto">
+        <img src="assets/img/anderson-mendes.jpg" alt="Anderson Mendes" style="object-position:55% 22%" loading="lazy">
+        <span class="pill pill--navy">Devolutiva de comunicação</span>
       </div>
-      <div style="flex: 1.6 1 460px; min-width: 0; padding: clamp(28px, 3.6vw, 52px)">
-        <h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(32px, 3.2vw, 46px); line-height: 1; letter-spacing: -0.03em">Anderson Mendes</h3>
-        <div style="margin-top: 10px; font-size: 16px; font-weight: 700; color: #5C6482">Especialista em Comunicação e Preparação de Speakers</div>
-        <p style="margin: 24px 0 0; padding: 20px 22px; border-radius: 22px; background: #FBD9CB; font-size: 17px; font-weight: 500; line-height: 1.55">Na LayON, Anderson lidera a frente de comunicação e a análise final das gravações em vídeo de cada participante. Ele mostra os pontos fortes e o que ajustar, para que a pessoa conte a própria história com clareza e segurança, seja numa entrevista, numa conversa com recrutadores ou na hora de mostrar o próprio valor.</p>
-        <p style="margin: 20px 0 0; font-size: 16px; line-height: 1.6">No Google, criou e conduziu os cursos de Comunicação e Media Training do YouTube Space. Também fez projetos de comunicação para marcas como Disney, SAP, Globo, Bradesco, FIAT e Tramontina.</p>
-        <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.6">Hoje é Head de Content Marketing do portal Mundo RH, que reúne cerca de 300 mil leitores por mês, e entrevista lideranças no programa Vozes que Movem Empresas. Isso o mantém perto do que as empresas buscam num profissional hoje.</p>
-        <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.6">Autor de O Despertar do Speaker, é formado em Comunicação Social e Direção de Cinema e cursa Gestão de Recursos Humanos.</p>
-        <div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 700">
-          <span style="padding: 7px 13px; border-radius: 999px; background: #F7F2EA">Google · YouTube Space</span>
-          <span style="padding: 7px 13px; border-radius: 999px; background: #F7F2EA">Head de Content no Mundo RH</span>
-          <span style="padding: 7px 13px; border-radius: 999px; background: #F7F2EA">Autor de O Despertar do Speaker</span>
-        </div>
+      <div class="bio">
+        <h3>Anderson Mendes</h3>
+        <div class="cargo">Especialista em Comunicação e Preparação de Speakers</div>
+        <p class="destaque">Na LayON, Anderson lidera a frente de comunicação e a devolutiva final das gravações em vídeo de cada profissional. Ele mostra os pontos fortes e o que ajustar, para que a pessoa conte a própria história com clareza e segurança, seja numa entrevista, numa conversa com recrutadores ou na hora de mostrar o próprio valor.</p>
+        <p style="margin:20px 0 0">No Google, criou e conduziu os cursos de Comunicação e Media Training do YouTube Space. Também fez projetos de comunicação para marcas como Disney, SAP, Globo, Bradesco, FIAT e Tramontina.</p>
+        <p style="margin:14px 0 0">Hoje é Head de Content Marketing do portal Mundo RH, que reúne cerca de 300 mil leitores por mês, e entrevista lideranças no programa Vozes que Movem Empresas. Isso o mantém perto do que as empresas buscam num profissional hoje.</p>
+        <p style="margin:14px 0 0">Autor de O Despertar do Speaker, é formado em Comunicação Social e Direção de Cinema e cursa Gestão de Recursos Humanos.</p>
+        <div class="pills"><span class="pill pill--linho">Google · YouTube Space</span><span class="pill pill--linho">Head de Content no Mundo RH</span><span class="pill pill--linho">Autor de O Despertar do Speaker</span></div>
       </div>
     </article>
 
-    <article style="margin-top: 20px; display: flex; flex-wrap: wrap; flex-direction: row-reverse; border-radius: 36px; overflow: hidden; background: #FFFFFF; color: #1C2541">
-      <div class="team-photo" style="flex: 1 1 340px; min-height: 460px; position: relative; background: #FBD9CB">
-        <img src="assets/img/giovana-maschieri.jpg" alt="Giovana Maschieri" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 38%">
-        <span style="position: absolute; left: 20px; bottom: 20px; padding: 9px 16px; border-radius: 999px; background: #1C2541; color: #FFFFFF; font-size: 14px; font-weight: 700">Acolhimento individual</span>
+    <article class="pessoa pessoa--rev">
+      <div class="foto" style="background:var(--pessego)">
+        <img src="assets/img/giovana-maschieri.jpg" alt="Giovana Maschieri" style="object-position:60% 38%" loading="lazy">
+        <span class="pill pill--navy">Escuta individual</span>
       </div>
-      <div style="flex: 1.6 1 460px; min-width: 0; padding: clamp(28px, 3.6vw, 52px)">
-        <h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(32px, 3.2vw, 46px); line-height: 1; letter-spacing: -0.03em">Giovana Maschieri</h3>
-        <div style="margin-top: 10px; font-size: 16px; font-weight: 700; color: #5C6482">Psicóloga · Especialista em Carreira e Transição Profissional</div>
-        <p style="margin: 24px 0 0; padding: 20px 22px; border-radius: 22px; background: #FBD9CB; font-size: 17px; font-weight: 500; line-height: 1.55">Na LayON, Giovana lidera o acolhimento individual dos participantes. Ela ajuda cada pessoa a atravessar o desligamento, entender o que quer a seguir e definir o próximo passo com clareza.</p>
-        <p style="margin: 20px 0 0; font-size: 16px; line-height: 1.6">Construiu a carreira no RH de empresas de tecnologia, com destaque para a Afterverse, criadora de um dos 150 aplicativos mais baixados do mundo na Play Store. Entrevistou mais de mil profissionais e apoiou lideranças nas decisões mais delicadas: reestruturar equipes, promover e desligar. Hoje, na Quartz, faz o caminho inverso. Apoia quem sai e ajuda empresas a cuidar bem desse momento.</p>
-        <p style="margin: 18px 0 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(24px, 2.2vw, 28px); line-height: 1.2; letter-spacing: -0.02em; color: #1C2541">Por isso conhece o desligamento <span style="color: #FF5A1F">dos dois lados da mesa.</span></p>
-        <p style="margin: 18px 0 0; font-size: 16px; line-height: 1.6">É psicóloga formada pela UNESP e especialista em Psicologia do Trabalho. Tem MBA em Gestão Estratégica de Pessoas pela FGV, certificação em Orientação Profissional e de Carreira e formações em Tech Recruiter e IT Business Partner pela FIAP.</p>
-        <div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 700">
-          <span style="padding: 7px 13px; border-radius: 999px; background: #F7F2EA">Psicologia · UNESP</span>
-          <span style="padding: 7px 13px; border-radius: 999px; background: #F7F2EA">MBA · FGV</span>
-          <span style="padding: 7px 13px; border-radius: 999px; background: #F7F2EA">+ de mil profissionais entrevistados</span>
-        </div>
+      <div class="bio">
+        <h3>Giovana Maschieri</h3>
+        <div class="cargo">Psicóloga · Especialista em Carreira e Transição Profissional</div>
+        <p class="destaque">Na LayON, Giovana lidera a escuta individual dos profissionais. Ela ajuda cada pessoa a atravessar o desligamento, entender o que quer a seguir e definir o próximo passo com clareza.</p>
+        <p style="margin:20px 0 0">Construiu a carreira no RH de empresas de tecnologia, com destaque para a Afterverse, criadora de um dos 150 aplicativos mais baixados do mundo na Play Store. Entrevistou mais de mil profissionais e apoiou lideranças nas decisões mais delicadas: reestruturar equipes, promover e desligar. Hoje, na Quartz, faz o caminho inverso. Apoia quem sai e ajuda empresas a cuidar bem desse momento.</p>
+        <p style="margin:18px 0 0;font-family:var(--outfit);font-weight:600;font-size:clamp(22px,2.2vw,28px);line-height:1.2;letter-spacing:-.02em">Por isso conhece o desligamento <span class="hl">dos dois lados da mesa.</span></p>
+        <p style="margin:18px 0 0">É psicóloga formada pela UNESP e especialista em Psicologia do Trabalho. Tem MBA em Gestão Estratégica de Pessoas pela FGV, certificação em Orientação Profissional e de Carreira e formações em Tech Recruiter e IT Business Partner pela FIAP.</p>
+        <div class="pills"><span class="pill pill--linho">Psicologia · UNESP</span><span class="pill pill--linho">MBA · FGV</span><span class="pill pill--linho">+ de mil profissionais entrevistados</span></div>
       </div>
     </article>
   </div>
 </section>
 
-<!-- RH -->
-<section id="rh" style="background: #FFFFFF; color: #1C2541">
-  <div style="max-width: 1280px; margin: 0 auto; padding: clamp(80px, 9vw, 136px) clamp(20px, 4vw, 40px)">
-    <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.14em; color: #5C6482">A FRASE QUE O RH PODE DIZER NA SAÍDA</div>
-    <blockquote style="margin: 20px 0 0; max-width: 1080px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.12; letter-spacing: -0.025em"><span style="color: #FF5A1F">“</span>Estamos te desligando, mas reconhecemos o que você construiu aqui. Por isso você vai ter acompanhamento individual para o seu próximo passo.<span style="color: #FF5A1F">”</span></blockquote>
-    <div style="margin-top: 64px; display: flex; flex-wrap: wrap; gap: 14px">
-      <div style="flex: 1 1 260px; min-width: 0; min-height: 260px; padding: 30px; border-radius: 32px; background: #FF5A1F; color: #10162A; display: flex; flex-direction: column">
-        <span style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 30px; line-height: 1.05; letter-spacing: -0.02em; color: #FFFFFF">Custo previsível</span>
-        <p style="margin: auto 0 0; padding-top: 24px; font-size: 16px; font-weight: 600; line-height: 1.5">Assinatura que estende o cuidado a muito mais pessoas que o outplacement executivo.</p>
-      </div>
-      <div style="flex: 1 1 260px; min-width: 0; min-height: 260px; padding: 30px; border-radius: 32px; background: #1C2541; color: #F7F2EA; display: flex; flex-direction: column">
-        <span style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 30px; line-height: 1.05; letter-spacing: -0.02em">Indicadores de adesão</span>
-        <p style="margin: auto 0 0; padding-top: 24px; font-size: 16px; line-height: 1.5; color: #C9CDD9">Um programa com números para apresentar à liderança.</p>
-      </div>
-      <div style="flex: 1 1 260px; min-width: 0; min-height: 260px; padding: 30px; border-radius: 32px; background: #FBD9CB; display: flex; flex-direction: column">
-        <span style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 30px; line-height: 1.05; letter-spacing: -0.02em">Marca empregadora protegida</span>
-        <p style="margin: auto 0 0; padding-top: 24px; font-size: 16px; line-height: 1.5">Uma saída mais digna para quem construiu a empresa até aqui.</p>
-      </div>
-      <div style="flex: 1 1 260px; min-width: 0; min-height: 260px; padding: 30px; border-radius: 32px; background: #F7F2EA; display: flex; flex-direction: column">
-        <span style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 30px; line-height: 1.05; letter-spacing: -0.02em">Contrapartida sindical</span>
-        <p style="margin: auto 0 0; padding-top: 24px; font-size: 16px; line-height: 1.5; color: #5C6482">Desde 2022, o STF exige intervenção sindical prévia na dispensa em massa (Tema 638). Um programa de transição pode entrar como contrapartida.</p>
-      </div>
-    </div>
-    <div style="margin-top: 14px; padding: 22px 30px; border-radius: 999px; border: 2px solid #1C2541; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
-      <span style="padding: 6px 14px; border-radius: 999px; background: #1C2541; color: #FFFFFF; font-size: 13px; font-weight: 700">Módulo opcional</span>
-      <span style="font-size: 17px; font-weight: 600">Preparamos os líderes que vão conduzir os desligamentos.</span>
+<!-- =========================================================
+     RESULTADO PARA A EMPRESA
+     ========================================================= -->
+<section id="resultados" class="bg-white sec">
+  <div class="wrap">
+    <div class="eyebrow eyebrow--muted">A frase que o RH pode dizer na saída</div>
+    <blockquote class="citacao"><span class="hl">“</span>Estamos te desligando, mas reconhecemos o que você construiu aqui. Por isso você vai ter acompanhamento individual para o seu próximo passo.<span class="hl">”</span></blockquote>
+
+    <div class="eyebrow eyebrow--muted" style="margin-top:72px">O que a sua empresa ganha</div>
+    <div class="ganhos" style="margin-top:24px">
+      <div class="ganho ganho--o"><span class="tt">Menos atrito jurídico</span><p>Uma saída com dignidade reduz o gatilho que leva ao processo.</p></div>
+      <div class="ganho ganho--n"><span class="tt">Marca empregadora protegida</span><p>Ex-colaboradores que falam bem de você, nas redes e no mercado.</p></div>
+      <div class="ganho ganho--p"><span class="tt">Clima preservado</span><p>Quem fica vê a empresa cuidar de quem sai, e a confiança se mantém.</p></div>
+      <div class="ganho ganho--l"><span class="tt">Talentos prontos para indicar</span><p>Acesso ao banco de talentos da rede, para contratar sem começar do zero.</p></div>
+      <div class="ganho ganho--n"><span class="tt">Custo previsível</span><p>Pacote anual que estende o cuidado a muito mais pessoas que o outplacement executivo.</p></div>
+      <div class="ganho ganho--p"><span class="tt">Indicadores de adesão</span><p>Um programa com números para apresentar à liderança.</p></div>
     </div>
   </div>
 </section>
 
-<!-- CARTÃO -->
-<section style="background: #FF5A1F; position: relative; overflow: hidden">
-  <div style="max-width: 1280px; margin: 0 auto; padding: clamp(80px, 9vw, 136px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-    <div style="flex: 1 1 460px; min-width: 0">
-      <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.14em">O CARTÃO DA CONVERSA DE SAÍDA</div>
-      <h2 style="margin: 16px 0 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(40px, 5.2vw, 76px); line-height: 0.98; letter-spacing: -0.04em; color: #FFFFFF">O benefício começa na conversa de saída.</h2>
-      <p style="margin: 28px 0 0; max-width: 500px; font-size: 20px; font-weight: 600; line-height: 1.5">O RH entrega o cartão no desligamento. Pelo QR code, a pessoa ativa o acesso e agenda o acolhimento com uma de nossas psicólogas.</p>
-    </div>
-    <div class="card-stage" style="flex: 1 1 520px; min-width: 0; position: relative; min-height: 440px">
-      <div style="position: absolute; right: 0; top: 0; width: 380px; max-width: 92%; height: 240px; border-radius: 22px; background: #F7F2EA; color: #1C2541; padding: 24px 26px; transform: rotate(6deg); box-shadow: 0 40px 70px -30px rgba(16,22,42,0.6); display: flex; flex-direction: column; gap: 10px">
-        <div style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 18px">Seu próximo passo começa aqui</div>
-        <div style="display: flex; gap: 16px; align-items: flex-start">
-          <ol style="flex: 1; margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 1.4">
-            <li>Aponte a câmera para o QR code e ative seu acesso.</li>
-            <li>Agende seu acolhimento com uma psicóloga.</li>
-            <li>Comece sua jornada: objetivo, currículo e treino.</li>
-          </ol>
-          <span style="flex: none; width: 82px; height: 82px; border-radius: 12px; border: 2px dashed #9AA0B4; color: #5C6482; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">QR code</span>
-        </div>
-        <span style="margin-top: auto; font-size: 12px; font-weight: 600; color: #5C6482">layon.ia.br/ativar</span>
-      </div>
-      <div style="position: absolute; left: 0; bottom: 0; width: 400px; max-width: 96%; height: 252px; border-radius: 22px; background: #1C2541; color: #F7F2EA; padding: 26px 28px; transform: rotate(-7deg); box-shadow: 0 50px 80px -30px rgba(16,22,42,0.75); overflow: hidden; display: flex; flex-direction: column">
-        <svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; width: 280px; height: 280px; right: -96px; bottom: -120px"><path d="M74.7 16A42 42 0 1 1 25.3 16" fill="none" stroke="#FF5A1F" stroke-width="16" stroke-linecap="round"></path><circle cx="50" cy="8" r="11" fill="#F7F2EA"></circle></svg>
-        <div style="position: relative; display: flex; justify-content: space-between; align-items: center"><img src="assets/img/logo-layon-negativo.svg" alt="LayON" style="height: 28px; width: auto"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #C9CDD9">BENEFÍCIO</span></div>
-        <div style="position: relative; margin-top: auto; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 21px; line-height: 1.2; max-width: 230px">Reconhecemos o que você construiu aqui.</div>
-        <div style="position: relative; margin-top: 8px; font-size: 11px; color: #C9CDD9">Oferecido por [NOME DA EMPRESA]</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ASSINATURA -->
-<section id="assinatura" style="background: #F7F2EA; color: #1C2541">
-  <div style="max-width: 1280px; margin: 0 auto; padding: clamp(80px, 9vw, 136px) clamp(20px, 4vw, 40px)">
-    <h2 style="margin: 0; max-width: 900px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(40px, 5.2vw, 76px); line-height: 0.98; letter-spacing: -0.04em">Cuidado em escala, <span style="color: #FF5A1F">por assinatura.</span></h2>
-    <div style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
-      <div style="flex: 3 1 460px; min-width: 0; padding: clamp(32px, 3.6vw, 52px); border-radius: 36px; background: #1C2541; color: #F7F2EA; display: flex; flex-direction: column">
-        <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.14em; color: #C9CDD9">PARA EMPRESAS</div>
-        <div style="margin-top: 14px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(30px, 3vw, 44px); line-height: 1.02; letter-spacing: -0.03em">Programa de transição para a camada intermediária</div>
-        <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 600">
-          <span style="padding: 9px 14px; border-radius: 999px; background: #2B3556">Acolhimento com psicólogas</span>
-          <span style="padding: 9px 14px; border-radius: 999px; background: #2B3556">Objetivo, currículo e LinkedIn</span>
-          <span style="padding: 9px 14px; border-radius: 999px; background: #2B3556">Treino em vídeo com IA</span>
-          <span style="padding: 9px 14px; border-radius: 999px; background: #2B3556">Análise final de especialista em comunicação</span>
-          <span style="padding: 9px 14px; border-radius: 999px; background: #2B3556">Vídeo de apresentação</span>
-          <span style="padding: 9px 14px; border-radius: 999px; background: #2B3556">3 meses de vagas</span>
-          <span style="padding: 9px 14px; border-radius: 999px; background: #2B3556">Cartão da conversa de saída</span>
-          <span style="padding: 9px 14px; border-radius: 999px; background: #2B3556">Indicadores de adesão</span>
-        </div>
-        <a href="#contato" style="margin-top: 36px; align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 30px; border-radius: 999px; background: #FF5A1F; color: #10162A; text-decoration: none; font-size: 17px; font-weight: 700">Montar minha proposta <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-      </div>
-      <div id="profissionais" style="flex: 2 1 320px; min-width: 0; padding: clamp(32px, 3.6vw, 52px); border-radius: 36px; background: #FF5A1F; display: flex; flex-direction: column">
-        <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.14em">PARA PROFISSIONAIS</div>
-        <div style="margin-top: 14px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(30px, 3vw, 44px); line-height: 1.02; letter-spacing: -0.03em; color: #FFFFFF">Quer mudar por conta própria?</div>
-        <p style="margin: 18px 0 36px; font-size: 17px; font-weight: 600; line-height: 1.5">Para quem é de nível pleno a gerencial e quer mudar de empresa, de função ou de área.</p>
-        <a href="#contato" style="margin-top: auto; padding-top: 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 30px; border-radius: 999px; background: #1C2541; color: #FFFFFF; text-decoration: none; font-size: 17px; font-weight: 700">Quero me preparar</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- MANIFESTO -->
-<section style="background: #FF5A1F; position: relative; overflow: hidden">
-  <div style="max-width: 1280px; margin: 0 auto; padding: clamp(80px, 10vw, 148px) clamp(20px, 4vw, 40px)">
-    <h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(44px, 6vw, 92px); line-height: 0.94; letter-spacing: -0.05em; color: #FFFFFF">Não prometemos recolocação.<br><span style="color: #1C2541">Prometemos preparo.</span></h2>
-    <ul style="margin: 48px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; font-size: 16px; font-weight: 700">
-      <li style="padding: 12px 20px; border-radius: 999px; background: #1C2541; color: #FFFFFF">Dignidade na saída</li>
-      <li style="padding: 12px 20px; border-radius: 999px; background: #1C2541; color: #FFFFFF">Escuta antes da tecnologia</li>
-      <li style="padding: 12px 20px; border-radius: 999px; background: #1C2541; color: #FFFFFF">Clareza por dentro, presença por fora</li>
-      <li style="padding: 12px 20px; border-radius: 999px; background: #1C2541; color: #FFFFFF">Entrega concreta</li>
-      <li style="padding: 12px 20px; border-radius: 999px; background: #1C2541; color: #FFFFFF">Cuidado em escala</li>
-    </ul>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq" style="background: #FFFFFF; color: #1C2541">
-  <div style="max-width: 1280px; margin: 0 auto; padding: clamp(80px, 9vw, 136px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 40px 64px">
-    <h2 style="flex: 1 1 320px; margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(40px, 4.4vw, 64px); line-height: 0.98; letter-spacing: -0.04em">Perguntas de quem decide<span style="color: #FF5A1F">.</span></h2>
-    <div style="flex: 2 1 560px; min-width: 0; border-bottom: 2px solid #1C2541">
-      <details open style="border-top: 2px solid #1C2541; padding: 24px 0">
-        <summary style="cursor: pointer; display: flex; justify-content: space-between; gap: 16px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 23px">Quem pode receber o benefício? <span aria-hidden="true" style="color: #FF5A1F; font-size: 28px; line-height: 1">+</span></summary>
-        <p style="margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: #5C6482">A camada intermediária, abaixo da diretoria: analistas plenos e seniores, especialistas, perfis técnicos e de projeto, líderes de primeira linha e média gestão. Diretoria, VPs e C-level ficam com o outplacement executivo.</p>
+<!-- =========================================================
+     FAQ
+     ========================================================= -->
+<section id="faq" class="bg-linho sec">
+  <div class="wrap faq">
+    <h2 class="h2">Perguntas de quem decide<span class="hl">.</span></h2>
+    <div class="faq-list">
+      <details open>
+        <summary>Como funciona a contratação?</summary>
+        <p>Por um pacote anual, com custo previsível. Montamos a proposta a partir do volume de desligamentos que a empresa tem no radar: reestruturação, ajuste de quadro ou desligamentos pontuais.</p>
       </details>
-      <details style="border-top: 2px solid #1C2541; padding: 24px 0">
-        <summary style="cursor: pointer; display: flex; justify-content: space-between; gap: 16px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 23px">A LayON garante recolocação? <span aria-hidden="true" style="color: #FF5A1F; font-size: 28px; line-height: 1">+</span></summary>
-        <p style="margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: #5C6482">Não. Não prometemos recolocação, prometemos preparo: a pessoa volta ao mercado sabendo o que quer e como mostra valor.</p>
+      <details>
+        <summary>É só inteligência artificial?</summary>
+        <p>Não. Cada profissional é acompanhado por especialistas em psicologia, recrutamento e seleção e comunicação. A tecnologia treina; quem escuta, avalia e orienta são pessoas. Escuta humana primeiro, treino com tecnologia depois.</p>
       </details>
-      <details style="border-top: 2px solid #1C2541; padding: 24px 0">
-        <summary style="cursor: pointer; display: flex; justify-content: space-between; gap: 16px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 23px">Como entra na conversa com o sindicato? <span aria-hidden="true" style="color: #FF5A1F; font-size: 28px; line-height: 1">+</span></summary>
-        <p style="margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: #5C6482">Desde 2022, o STF exige intervenção sindical prévia na dispensa em massa (Tema 638). Um programa de transição pode ser apresentado como contrapartida.</p>
+      <details>
+        <summary>A LayON garante recolocação?</summary>
+        <p>Não. Não prometemos recolocação, prometemos preparo: a pessoa volta ao mercado sabendo o que quer e como mostrar o próprio valor.</p>
       </details>
-      <details style="border-top: 2px solid #1C2541; padding: 24px 0">
-        <summary style="cursor: pointer; display: flex; justify-content: space-between; gap: 16px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 23px">Vocês preparam os líderes que vão desligar? <span aria-hidden="true" style="color: #FF5A1F; font-size: 28px; line-height: 1">+</span></summary>
-        <p style="margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: #5C6482">Sim, como módulo opcional.</p>
+      <details>
+        <summary>Como entra na conversa com o sindicato?</summary>
+        <p>Desde 2022, o STF exige intervenção sindical prévia na dispensa em massa (Tema 638). Um programa estruturado de apoio no desligamento pode ser apresentado como contrapartida.</p>
+      </details>
+      <details id="faq-cartao">
+        <summary>Recebi o cartão LayON. E agora?</summary>
+        <p>Aponte a câmera do celular para o QR code do cartão para ativar o seu acesso e agendar a escuta com uma de nossas psicólogas. Se já ativou, <a href="https://speakerspace.com.br" style="color:var(--profundo);font-weight:700">entre na plataforma</a>.</p>
       </details>
     </div>
   </div>
 </section>
 
-<!-- CONTEÚDO -->
-<section id="conteudo" style="background: #FF5A1F; position: relative; overflow: hidden">
-  <svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; width: 760px; height: 760px; right: -260px; top: -260px; pointer-events: none"><path d="M74.7 16A42 42 0 1 1 25.3 16" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="16" stroke-linecap="round"></path></svg>
-  <div style="position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(80px, 9vw, 136px) clamp(20px, 4vw, 40px)">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px 56px">
-      <div style="flex: 1 1 560px; min-width: 0">
-        <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.14em">CONTEÚDO EM PARCERIA</div>
-        <h2 style="margin: 16px 0 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(40px, 5.2vw, 76px); line-height: 0.98; letter-spacing: -0.04em; color: #FFFFFF">Conteúdo para quem decide e para quem recomeça.</h2>
-        <p style="margin: 24px 0 0; max-width: 580px; font-size: 20px; font-weight: 600; line-height: 1.5">Podcasts e artigos sobre outplacement, transição de carreira e desligamento responsável, publicados no portal Mundo RH.</p>
-      </div>
-      <div style="flex: 0 1 420px; min-width: 0; padding: 26px 28px; border-radius: 28px; background: #FFFFFF; color: #1C2541">
-        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #5C6482">SOMOS PARCEIROS DO PORTAL MUNDO RH</div>
-        <div style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px">
-          <img src="assets/img/logo-layon.svg" alt="LayON" style="height: 30px; width: auto">
-          <span aria-hidden="true" style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 30px; line-height: 1; color: #1C2541">+</span>
-          <img src="assets/img/mundo-rh-10-anos.png" alt="Mundo RH, 10 anos" style="height: 34px; width: auto">
-        </div>
-        <p style="margin: 18px 0 0; font-size: 15px; line-height: 1.5; color: #5C6482">Dez anos de portal e cerca de 300 mil pessoas por mês. É lá que o nosso conteúdo é publicado.</p>
-      </div>
-    </div>
-
-    <div style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
-      <div style="flex: 1 1 340px; min-width: 0; padding: 30px; border-radius: 32px; background: #1C2541; color: #F7F2EA; display: flex; flex-direction: column">
-        <div style="display: flex; gap: 18px; align-items: center">
-          <span style="flex: none; width: 96px; height: 96px; border-radius: 20px; background: #FF5A1F; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 100 100" aria-hidden="true" style="width: 62px; height: 62px"><path d="M74.7 16A42 42 0 1 1 25.3 16" fill="none" stroke="#1C2541" stroke-width="16" stroke-linecap="round"></path><circle cx="50" cy="8" r="11" fill="#F7F2EA"></circle></svg></span>
-          <span><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #C9CDD9">PODCAST · MUNDO RH</span><span style="display: block; margin-top: 6px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 26px; line-height: 1.05; letter-spacing: -0.02em">Vozes que Movem Empresas</span><span style="display: block; margin-top: 6px; font-size: 14px; color: #C9CDD9">No Spotify e no Mundo RH</span></span>
-        </div>
-        <p style="margin: 22px 0 0; font-size: 16px; line-height: 1.55; color: #E3E5EC">Conversas com profissionais e lideranças de RH sobre carreira, decisões e o que as empresas buscam hoje.</p>
-        <div style="margin: 20px 0 24px; padding: 14px; border-radius: 18px; background: #2B3556; display: flex; align-items: center; gap: 14px">
-          <span style="flex: none; width: 42px; height: 42px; border-radius: 50%; background: #FF5A1F; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="#10162A"></path></svg></span>
-          <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #C9CDD9">NOVO EPISÓDIO · 41 MIN</span><span style="display: block; margin-top: 4px; font-size: 14px; font-weight: 600; line-height: 1.4">Se a vaga pede experiência em employer branding, o que você mostra quando nunca ocupou esse cargo?</span><span style="display: block; margin-top: 4px; font-size: 13px; color: #C9CDD9">com Thayane Fernandes</span></span>
-        </div>
-        <a href="https://open.spotify.com/episode/1SXh7ymsbJFzQHXJLlFgS0" target="_blank" rel="noopener" style="margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #FF5A1F; color: #10162A; text-decoration: none; font-size: 16px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"></path><rect x="3" y="14" width="5" height="7" rx="2"></rect><rect x="16" y="14" width="5" height="7" rx="2"></rect></svg>Ouvir no Spotify</a>
-      </div>
-
-      <div style="flex: 1 1 340px; min-width: 0; padding: 30px; border-radius: 32px; background: #FFFFFF; color: #1C2541; display: flex; flex-direction: column">
-        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #5C6482">ARTIGOS · TODA SEMANA</div>
-        <div style="margin-top: 10px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 30px; line-height: 1.05; letter-spacing: -0.02em">Leituras práticas no Mundo RH</div>
-        <a href="https://mundorh.com.br/duas-mochilas-uma-carreira-o-que-e-preciso-para-trabalhar-com-employer-branding/" target="_blank" rel="noopener" style="margin-top: 20px; display: block; padding: 18px; border-radius: 20px; background: #F7F2EA; color: #1C2541; text-decoration: none">
-          <span style="display: inline-block; padding: 4px 10px; border-radius: 999px; background: #FF5A1F; color: #10162A; font-size: 11px; font-weight: 700">Mais recente</span>
-          <span style="display: block; margin-top: 10px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Duas mochilas, uma carreira: o que é preciso para trabalhar com Employer Branding</span>
-          <span style="display: block; margin-top: 8px; font-size: 13px; color: #5C6482">Vozes que Movem Empresas · 01/12/2026</span>
-        </a>
-        <div style="margin-top: 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #5C6482">PRÓXIMOS TEMAS</div>
-        <div style="margin: 10px 0 24px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 600">
-          <span style="padding: 7px 12px; border-radius: 999px; border: 2px solid #F0E9DE">Outplacement para a camada intermediária</span>
-          <span style="padding: 7px 12px; border-radius: 999px; border: 2px solid #F0E9DE">Desligamento responsável</span>
-          <span style="padding: 7px 12px; border-radius: 999px; border: 2px solid #F0E9DE">A conversa de saída</span>
-          <span style="padding: 7px 12px; border-radius: 999px; border: 2px solid #F0E9DE">Currículo, LinkedIn e entrevista</span>
-        </div>
-        <a href="https://mundorh.com.br/duas-mochilas-uma-carreira-o-que-e-preciso-para-trabalhar-com-employer-branding/" target="_blank" rel="noopener" style="margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #1C2541; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 700">Ler no Mundo RH</a>
-      </div>
-
-      <div style="flex: 1 1 300px; min-width: 0; padding: 30px; border-radius: 32px; background: #FBD9CB; color: #1C2541; display: flex; flex-direction: column">
-        <span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: #1C2541; color: #FFFFFF; font-size: 12px; font-weight: 700">Em breve</span>
-        <div style="margin-top: 18px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em">PESQUISA MUNDO RH</div>
-        <div style="margin-top: 10px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 30px; line-height: 1.05; letter-spacing: -0.02em">Como grandes empresas cuidam de quem sai</div>
-        <p style="margin: 14px 0 24px; font-size: 15px; line-height: 1.55">Estudo qualitativo com líderes de RH que contratam outplacement: como contratam, o que valorizam e o que esperam das entregas.</p>
-        <a href="#contato" style="margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #1C2541; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 700">Quero receber primeiro</a>
-      </div>
-    </div>
-
-    <div style="margin-top: 16px; padding: clamp(26px, 3vw, 36px); border-radius: 32px; background: #1C2541; color: #F7F2EA; display: flex; flex-wrap: wrap; gap: 24px 40px">
-      <div style="flex: 1 1 260px; min-width: 0"><strong style="display: block; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 21px">Para quem decide</strong><span style="display: block; margin-top: 6px; font-size: 15px; line-height: 1.5; color: #C9CDD9">Referências para planejar reestruturações com dignidade e levar à liderança.</span></div>
-      <div style="flex: 1 1 260px; min-width: 0"><strong style="display: block; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 21px">Para quem recomeça</strong><span style="display: block; margin-top: 6px; font-size: 15px; line-height: 1.5; color: #C9CDD9">Episódios e artigos indicados já no cartão da conversa de saída.</span></div>
-      <div style="flex: 1 1 260px; min-width: 0"><strong style="display: block; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 21px">Para a sua marca empregadora</strong><span style="display: block; margin-top: 6px; font-size: 15px; line-height: 1.5; color: #C9CDD9">Empresas clientes podem levar a liderança de Pessoas ao podcast e contar como cuidam de quem sai.</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTATO -->
-<section id="contato" style="background: #1C2541; color: #F7F2EA; position: relative; overflow: hidden">
-  <div style="position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(80px, 9vw, 136px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-    <div style="flex: 1 1 460px; min-width: 0">
-      <h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(40px, 5.2vw, 76px); line-height: 0.98; letter-spacing: -0.04em">Uma saída digna para quem fica fora do outplacement <span style="color: #FF5A1F">executivo.</span></h2>
-      <p style="margin: 28px 0 0; max-width: 480px; font-size: 20px; line-height: 1.5; color: #C9CDD9">Apresentamos o programa em 30 minutos para a sua liderança de Pessoas.</p>
-      <div style="margin-top: 36px; max-width: 480px; padding: 26px; border-radius: 28px; background: #2B3556">
-        <div style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.01em; color: #FFFFFF">Prefere o WhatsApp?</div>
-        <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #C9CDD9">Fale direto com a gente, sem preencher formulário.</p>
-        <a href="https://wa.me/5511933405655?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20LayON%20e%20quero%20saber%20mais%20sobre%20o%20programa%20de%20transi%C3%A7%C3%A3o%20de%20carreira." target="_blank" rel="noopener" style="margin-top: 18px; display: inline-flex; align-items: center; gap: 12px; min-height: 58px; padding: 0 26px 0 8px; border-radius: 999px; background: #25D366; color: #10162A; text-decoration: none; font-size: 17px; font-weight: 700"><span style="flex: none; width: 42px; height: 42px; border-radius: 50%; background: #10162A; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="#FFFFFF"></path></svg></span>Chamar no WhatsApp</a>
-        <div style="margin-top: 14px; font-size: 15px; font-weight: 600; color: #F7F2EA">+55 11 93340-5655</div>
+<!-- =========================================================
+     CONTATO
+     ========================================================= -->
+<section id="contato" class="bg-navy sec">
+  <div class="wrap split">
+    <div style="flex:1 1 460px">
+      <h2 class="h2" style="margin:0">Desligamentos no radar? <span class="hl">Vamos conversar.</span></h2>
+      <p class="lead lead--muted" style="max-width:480px">Apresentamos o pacote em 30 minutos para a sua liderança de Pessoas.</p>
+      <div class="wa-box">
+        <div style="font-family:var(--outfit);font-weight:600;font-size:24px;color:#fff">Prefere o WhatsApp?</div>
+        <p style="margin:8px 0 0;font-size:16px;line-height:1.5;color:var(--nevoa)">Fale direto com a gente, sem preencher formulário.</p>
+        <a class="btn btn--wa js-wa" href="https://wa.me/5511933405655" target="_blank" rel="noopener" style="margin-top:18px"><span class="wa-ico"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg></span>Chamar no WhatsApp</a>
+        <div style="margin-top:14px;font-size:15px;font-weight:600">+55 11 93340-5655</div>
       </div>
     </div>
     <!-- O envio passa pelo Web3Forms, que manda o e-mail para contato@speakerspace.com.br. A access_key é pública por design. -->
-    <form id="contato-form" action="https://api.web3forms.com/submit" method="POST" novalidate aria-label="Fale com a gente" style="flex: 1 1 420px; min-width: 0; padding: clamp(26px, 3vw, 40px); border-radius: 36px; background: #FFFFFF; color: #1C2541; display: flex; flex-direction: column; gap: 16px">
+    <form id="contato-form" class="form" action="https://api.web3forms.com/submit" method="POST" novalidate aria-label="Fale com a gente">
       <input type="hidden" name="access_key" value="47339898-beda-4cb3-95ce-d20b7fc75af8">
       <input type="hidden" name="subject" value="Contato pelo site">
       <input type="hidden" name="from_name" value="Site LayON">
-      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">
-      <div style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.02em">Fale com a gente</div>
-      <div style="display: flex; flex-wrap: wrap; gap: 16px">
-        <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Nome<input type="text" name="nome" autocomplete="name" required aria-describedby="erro-nome" style="height: 52px; padding: 0 16px; border-radius: 16px; border: 2px solid #E4DACB; background: #F7F2EA; font-size: 16px; color: #1C2541"><span id="erro-nome" class="erro-campo" hidden></span></label>
-        <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Cargo<input type="text" name="cargo" autocomplete="organization-title" style="height: 52px; padding: 0 16px; border-radius: 16px; border: 2px solid #E4DACB; background: #F7F2EA; font-size: 16px; color: #1C2541"></label>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <div style="font-family:var(--outfit);font-weight:600;font-size:30px;letter-spacing:-.02em">Fale com a gente</div>
+      <div class="row">
+        <label>Nome<input type="text" name="nome" autocomplete="name" required aria-describedby="erro-nome"><span id="erro-nome" class="erro-campo" hidden></span></label>
+        <label>Cargo<input type="text" name="cargo" autocomplete="organization-title"></label>
       </div>
-      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">E-mail corporativo<input type="email" name="email" autocomplete="email" required aria-describedby="erro-email" style="height: 52px; padding: 0 16px; border-radius: 16px; border: 2px solid #E4DACB; background: #F7F2EA; font-size: 16px; color: #1C2541"><span id="erro-email" class="erro-campo" hidden></span></label>
-      <div style="display: flex; flex-wrap: wrap; gap: 16px">
-        <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Empresa<input type="text" name="empresa" autocomplete="organization" style="height: 52px; padding: 0 16px; border-radius: 16px; border: 2px solid #E4DACB; background: #F7F2EA; font-size: 16px; color: #1C2541"></label>
-        <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Pessoas na reestruturação<select name="volume" style="height: 52px; padding: 0 14px; border-radius: 16px; border: 2px solid #E4DACB; background: #F7F2EA; font-size: 16px; color: #1C2541"><option>Até 50</option><option>51 a 200</option><option>201 a 500</option><option>Mais de 500</option></select></label>
+      <label>E-mail corporativo<input type="email" name="email" autocomplete="email" required aria-describedby="erro-email"><span id="erro-email" class="erro-campo" hidden></span></label>
+      <div class="row">
+        <label>Empresa<input type="text" name="empresa" autocomplete="organization"></label>
+        <label>Desligamentos previstos (12 meses)<select name="volume"><option>Até 50</option><option>51 a 200</option><option>201 a 500</option><option>Mais de 500</option><option>Ainda não sei</option></select></label>
       </div>
-      <button type="submit" style="margin-top: 6px; min-height: 60px; border: 0; border-radius: 999px; background: #FF5A1F; color: #10162A; font-size: 17px; font-weight: 700; cursor: pointer">Agendar conversa de 30 minutos</button>
-      <p id="contato-status" role="status" aria-live="polite" hidden style="margin: 0; padding: 14px 18px; border-radius: 16px; background: #F7F2EA; font-size: 15px; font-weight: 600; line-height: 1.45"></p>
-      <a href="https://wa.me/5511933405655?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20LayON%20e%20quero%20saber%20mais%20sobre%20o%20programa%20de%20transi%C3%A7%C3%A3o%20de%20carreira." target="_blank" rel="noopener" style="align-self: center; padding: 6px 4px; font-size: 15px; font-weight: 600; color: #1C2541">Prefere o WhatsApp? Chame a gente por lá</a>
+      <button type="submit" class="btn btn--orange" style="margin-top:6px;min-height:60px">Agendar conversa de 30 minutos</button>
+      <p id="contato-status" role="status" aria-live="polite" hidden></p>
+      <a class="js-wa" href="https://wa.me/5511933405655" target="_blank" rel="noopener" style="align-self:center;padding:6px 4px;font-size:15px;font-weight:600">Prefere o WhatsApp? Chame a gente por lá</a>
     </form>
   </div>
 </section>
 
-<!-- RODAPÉ -->
-<footer style="background: #FF5A1F; overflow: hidden">
-  <div style="max-width: 1280px; margin: 0 auto; padding: 64px clamp(20px, 4vw, 40px) 0">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; font-size: 16px; font-weight: 600">
-      <span style="font-family: 'Outfit', sans-serif; font-size: 28px; letter-spacing: -0.02em; color: #FFFFFF">Do layoff ao próximo passo.</span>
-      <nav aria-label="Rodapé" style="display: flex; flex-wrap: wrap; gap: 14px 32px">
-        <a href="#empresas" style="text-decoration: none">Para empresas</a>
-        <a href="#profissionais" style="text-decoration: none">Para profissionais</a>
-        <a href="#como-funciona" style="text-decoration: none">Como funciona</a>
-        <a href="#quem-somos" style="text-decoration: none">Quem somos</a>
-        <a href="#conteudo" style="text-decoration: none">Conteúdo</a>
-        <a href="#contato" style="text-decoration: none">Fale com a gente</a>
-        <span>layon.ia.br</span>
+<!-- =========================================================
+     NA MÍDIA
+     ========================================================= -->
+<section id="midia" class="bg-linho sec">
+  <div class="wrap">
+    <div class="midia-head">
+      <div>
+        <div class="eyebrow eyebrow--muted">Na mídia</div>
+        <h2 class="h2">A LayON no <span class="hl">Mundo RH.</span></h2>
+        <p class="lead lead--muted">Somos parceiros de conteúdo do portal Mundo RH: dez anos de portal e cerca de 300 mil leitores por mês.</p>
+      </div>
+      <img src="assets/img/mundo-rh-10-anos.png" alt="Mundo RH, 10 anos">
+    </div>
+
+    <div class="materias">
+      <a class="materia materia--n" href="https://mundorh.com.br/layon-lanca-plataforma-de-transicao-de-carreira-para-profissionais/" target="_blank" rel="noopener">
+        <span class="meta"><span class="pill pill--pessego">Notícia</span>Mundo RH · 04/12/2026</span>
+        <h3>LayON lança plataforma de transição de carreira</h3>
+        <p>O portal noticiou o lançamento da LayON e o foco na camada intermediária, que costuma ficar fora do outplacement executivo, com o acesso oferecido pela empresa na saída, via QR code.</p>
+        <span class="ler">Ler no Mundo RH <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a class="materia materia--w" href="https://mundorh.com.br/se-o-desligamento-tambem-faz-parte-da-experiencia-do-colaborador-por-que-o-outplacement-ainda-e-tratado-como-detalhe-em-muitas-empresas/" target="_blank" rel="noopener">
+        <span class="meta"><span class="pill pill--navy">Artigo · Anderson Mendes</span>Mundo RH · 08/12/2026</span>
+        <h3>Se o desligamento também faz parte da experiência do colaborador: por que o outplacement ainda é tratado como detalhe em muitas empresas?</h3>
+        <p>Anderson Mendes mostra como a condução de uma demissão afeta reputação e confiança, e defende o outplacement como parte da estratégia de marca empregadora, e não como detalhe.</p>
+        <span class="ler">Ler no Mundo RH <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a class="materia" href="https://open.spotify.com/episode/1SXh7ymsbJFzQHXJLlFgS0" target="_blank" rel="noopener" style="background:var(--pessego)">
+        <span class="meta" style="color:var(--profundo)"><span class="pill pill--navy">Podcast</span>Spotify e Mundo RH</span>
+        <h3>Vozes que Movem Empresas</h3>
+        <p style="color:var(--profundo)">Conversas com profissionais e lideranças de RH sobre carreira, decisões e o que as empresas buscam hoje. Em breve, também a pesquisa do Mundo RH sobre como grandes empresas cuidam de quem sai.</p>
+        <span class="ler" style="color:var(--profundo)">Ouvir no Spotify <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     RODAPÉ
+     ========================================================= -->
+<footer class="bg-orange" style="overflow:hidden">
+  <div class="wrap">
+    <div class="footer-top">
+      <div style="flex:1 1 360px;min-width:0">
+        <span style="font-family:var(--outfit);font-size:28px;letter-spacing:-.02em;color:#fff">Do layoff ao LayON.</span>
+        <ul class="valores" aria-label="Nossos valores">
+          <li>Dignidade na saída</li><li>Escuta humana primeiro</li><li>Clareza por dentro, presença por fora</li><li>Entrega concreta</li><li>Cuidado em escala</li>
+        </ul>
+      </div>
+      <nav class="nav-foot" aria-label="Rodapé">
+        <a href="#empresas">Para empresas</a>
+        <a href="#solucao">A solução</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#quem-somos">Quem somos</a>
+        <a href="#faq">Perguntas</a>
+        <a href="#midia">Na mídia</a>
+        <a href="#contato">Fale com a gente</a>
       </nav>
     </div>
-    <img src="assets/img/logo-layon-sobre-laranja.svg" alt="LayON" style="display: block; width: 100%; height: auto; margin-top: 56px; margin-bottom: -2%">
-    <div class="foot-end" style="padding: 22px 0 26px; border-top: 2px solid rgba(16,22,42,0.2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600">
-      <span>© 2026 LayON</span>
-      <span>Não prometemos recolocação. Prometemos preparo.</span>
+    <img src="assets/img/logo-layon-sobre-laranja.svg" alt="LayON" style="display:block;width:100%;height:auto;margin-top:56px;margin-bottom:-2%">
+    <div class="foot-end">
+      <span>© 2026 LayON · layon.ia.br</span>
     </div>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/5511933405655?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20LayON%20e%20quero%20saber%20mais%20sobre%20o%20programa%20de%20transi%C3%A7%C3%A3o%20de%20carreira." target="_blank" rel="noopener" aria-label="Conversar com a LayON pelo WhatsApp" style="position: fixed; right: 24px; bottom: 24px; z-index: 50; display: inline-flex; align-items: center; gap: 12px; padding: 6px 22px 6px 6px; border-radius: 999px; background: #FFFFFF; color: #1C2541; text-decoration: none; font-size: 15px; font-weight: 700; box-shadow: 0 16px 36px -10px rgba(16,22,42,0.55)"><span style="flex: none; width: 50px; height: 50px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="#FFFFFF"></path></svg></span><span class="wa-label">Fale pelo WhatsApp</span></a>
+<a class="wa-float js-wa" href="https://wa.me/5511933405655" target="_blank" rel="noopener" aria-label="Conversar com a LayON pelo WhatsApp"><span class="wa-ico"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg></span><span class="wa-label">Fale pelo WhatsApp</span></a>
 
-</div>
-<script>document.querySelectorAll('.nav-panel a').forEach(function(a){a.addEventListener('click',function(){var d=a.closest('details');if(d)d.removeAttribute('open');});});</script>
+<!-- ícone do WhatsApp, reaproveitado via <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ico-wa" viewBox="0 0 24 24"><path fill="#FFFFFF" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
+
+<script>
+// Mensagem padrão do WhatsApp (um lugar só para mudar)
+(function () {
+  var msg = 'Olá! Vim pelo site da LayON e quero saber mais sobre o apoio no desligamento para a minha empresa.';
+  document.querySelectorAll('.js-wa').forEach(function (a) { a.href = 'https://wa.me/5511933405655?text=' + encodeURIComponent(msg); });
+  // fecha o menu mobile ao clicar num link
+  document.querySelectorAll('.nav-panel a').forEach(function (a) {
+    a.addEventListener('click', function () { var d = a.closest('details'); if (d) d.removeAttribute('open'); });
+  });
+})();
+</script>
 <script>
 (function () {
   var form = document.getElementById('contato-form');
@@ -624,7 +774,7 @@ button[disabled]{opacity:0.6;cursor:wait!important}
   var OK = 'Recebemos sua mensagem. Respondemos por e-mail.';
   var FALHA = 'Não conseguimos enviar agora. Tente de novo ou escreva para contato@speakerspace.com.br';
   var ESPERE = 'Já recebemos uma mensagem sua há pouco. Para mandar outra agora, escreva para contato@speakerspace.com.br';
-  // Um envio a cada 10 minutos por navegador: barra a rajada do mesmo visitante (R8).
+  // Um envio a cada 10 minutos por navegador: barra a rajada do mesmo visitante.
   var INTERVALO = 10 * 60 * 1000;
   var CHAVE = 'layon-contato-enviado-em';
   var ultimoEnvio = 0;
@@ -632,12 +782,10 @@ button[disabled]{opacity:0.6;cursor:wait!important}
   function lerUltimoEnvio() {
     try { return Math.max(ultimoEnvio, Number(localStorage.getItem(CHAVE)) || 0); } catch (e) { return ultimoEnvio; }
   }
-
   function registrarEnvio() {
     ultimoEnvio = Date.now();
     try { localStorage.setItem(CHAVE, String(ultimoEnvio)); } catch (e) {}
   }
-
   function setErro(campo, texto) {
     var erro = document.getElementById('erro-' + campo.name);
     erro.textContent = texto;
@@ -645,7 +793,6 @@ button[disabled]{opacity:0.6;cursor:wait!important}
     if (texto) campo.setAttribute('aria-invalid', 'true');
     else campo.removeAttribute('aria-invalid');
   }
-
   function validar() {
     var nome = form.elements.nome, email = form.elements.email;
     var valor = email.value.trim();
@@ -655,7 +802,6 @@ button[disabled]{opacity:0.6;cursor:wait!important}
     if (invalido) invalido.focus();
     return !invalido;
   }
-
   function mostrar(texto, falha) {
     status.textContent = texto;
     status.className = falha ? 'falha' : '';
@@ -677,7 +823,7 @@ button[disabled]{opacity:0.6;cursor:wait!important}
       'Cargo': f.cargo.value.trim(),
       email: f.email.value.trim(),
       'Empresa': empresa,
-      'Pessoas na reestruturação': f.volume.value,
+      'Desligamentos previstos (12 meses)': f.volume.value,
       'Página': location.href,
       'Enviado em': new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }) + ' (horário de Brasília)'
     };
